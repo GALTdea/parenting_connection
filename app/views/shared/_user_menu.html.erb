@@ -9,7 +9,7 @@
   <ul tabindex="0"
       class="dropdown-content menu bg-base-100 rounded-box z-50 w-52 p-2 shadow-lg border border-base-300 mt-2">
     <li class="menu-title">
-      <span><%= current_user.name.to_s.strip.presence || current_user.email %></span>
+      <span><%= current_user.name.to_s.strip.presence || "Parent account" %></span>
     </li>
     <div class="divider my-1"></div>
     <li>

@@ -16,99 +16,23 @@
     <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
   </head>
   <body class="storybook-page min-h-screen bg-base-200">
-    <div class="drawer lg:drawer-open">
-      <input id="drawer-toggle" type="checkbox" class="drawer-toggle" />
+    <div class="flex min-h-screen flex-col">
+      <nav class="navbar storybook-shell border-b px-4 lg:px-6">
+        <div class="flex-1 px-2">
+          <span class="text-sm font-medium text-base-content/60">
+            <%= content_for(:breadcrumb) || "" %>
+          </span>
+        </div>
 
-      <!-- Main content -->
-      <div class="drawer-content flex flex-col">
-        <!-- Top navbar -->
-        <nav class="navbar storybook-shell border-b px-4 lg:px-6">
-          <!-- Mobile drawer toggle -->
-          <div class="flex-none lg:hidden">
-            <label for="drawer-toggle" class="btn btn-square btn-ghost" aria-label="Open navigation">
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                   class="inline-block w-5 h-5 stroke-current">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                      d="M4 6h16M4 12h16M4 18h16"></path>
-              </svg>
-            </label>
-          </div>
+        <div class="flex-none">
+          <%= render "shared/user_menu" %>
+        </div>
+      </nav>
 
-          <!-- App name / breadcrumb area -->
-          <div class="flex-1 px-2">
-            <span class="text-sm font-medium text-base-content/60">
-              <%= content_for(:breadcrumb) || "" %>
-            </span>
-          </div>
-
-          <!-- Right side: user menu -->
-          <div class="flex-none">
-            <%= render "shared/user_menu" %>
-          </div>
-        </nav>
-
-        <!-- Page content -->
-        <main class="flex-1 p-4 lg:p-6">
-          <%= render "shared/flash" %>
-          <%= yield %>
-        </main>
-      </div>
-
-      <!-- Sidebar -->
-      <div class="drawer-side z-40">
-        <label for="drawer-toggle" class="drawer-overlay"></label>
-        <aside class="storybook-shell w-64 min-h-screen border-r flex flex-col">
-          <!-- Logo -->
-          <div class="px-6 py-4 border-b border-base-300">
-            <%= link_to root_path, class: "storybook-brand text-xl" do %>
-              Parenting Connection
-            <% end %>
-          </div>
-
-          <!-- Navigation -->
-          <nav class="flex-1 px-3 py-4">
-            <ul class="menu menu-sm w-full gap-1">
-              <li>
-                <%= link_to child_profiles_path,
-                  class: "flex items-center gap-3 #{current_page?(child_profiles_path) ? 'active' : ''}" do %>
-                  <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none"
-                       viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                          d="M12 21s-6-4.35-6-10a6 6 0 1112 0c0 5.65-6 10-6 10z" />
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                          d="M12 11h.01" />
-                  </svg>
-                  Children
-                <% end %>
-              </li>
-
-              <% if current_user&.admin? %>
-                <li class="menu-title mt-4">
-                  <span>Admin</span>
-                </li>
-                <li>
-                  <%= link_to edit_setup_path,
-                    class: "flex items-center gap-3 #{current_page?(edit_setup_path) ? 'active' : ''}" do %>
-                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none"
-                         viewBox="0 0 24 24" stroke="currentColor">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                    </svg>
-                    Setup
-                  <% end %>
-                </li>
-              <% end %>
-            </ul>
-          </nav>
-
-          <!-- Sidebar footer -->
-          <div class="px-3 py-4 border-t border-base-300">
-            <%= render "shared/user_menu_compact" %>
-          </div>
-        </aside>
-      </div>
+      <main class="flex-1 p-4 lg:p-6">
+        <%= render "shared/flash" %>
+        <%= yield %>
+      </main>
     </div>
   </body>
 </html>

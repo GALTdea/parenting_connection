@@ -1,4 +1,5 @@
 class SetupController < ApplicationController
+  include AdminLayout
   include SettingsHelper
 
   def edit

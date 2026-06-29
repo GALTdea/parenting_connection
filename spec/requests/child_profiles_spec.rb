@@ -21,7 +21,8 @@ RSpec.describe "/child_profiles", type: :request do
       get child_profiles_url
 
       expect(response).to be_successful
-      expect(response.body).to include("Children")
+      expect(response.body).to include("Your children")
+      expect(response.body).not_to include("drawer-side")
       expect(response.body).not_to include("Spaces")
       expect(response.body).not_to include("Profile")
     end
@@ -34,7 +35,6 @@ RSpec.describe "/child_profiles", type: :request do
 
         expect(response).to be_successful
         expect(response.body).to include("Parent account")
-        expect(response.body).to include(user.email)
       end
     end
   end
