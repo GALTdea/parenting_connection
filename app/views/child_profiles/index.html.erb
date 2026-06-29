@@ -20,11 +20,14 @@
       <% @child_profiles.each do |child_profile| %>
         <article id="<%= dom_id(child_profile) %>" class="card bg-base-100 shadow-sm">
           <div class="card-body gap-4">
-            <div>
-              <h2 class="card-title text-xl"><%= child_profile.name %></h2>
-              <p class="text-sm text-base-content/70">
-                Birthday: <%= child_profile.birthday.to_fs(:long) %>
-              </p>
+            <div class="flex items-start gap-4">
+              <%= storybook_child_symbol(child_profile) %>
+              <div>
+                <h2 class="card-title text-xl"><%= child_profile.name %></h2>
+                <p class="text-sm text-base-content/70">
+                  Birthday: <%= child_profile.birthday.to_fs(:long) %>
+                </p>
+              </div>
             </div>
 
             <div class="card-actions justify-end">

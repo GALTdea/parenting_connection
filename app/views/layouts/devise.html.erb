@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="starter_light">
+<html lang="en" data-theme="storybook_journal">
   <head>
     <%= display_meta_tags(
   site: "Parenting Connection",
@@ -14,11 +14,11 @@
     <%= stylesheet_link_tag "tailwind", "data-turbo-track": "reload" %>
     <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
   </head>
-  <body class="min-h-screen bg-base-200 flex items-center justify-center p-4">
+  <body class="storybook-page min-h-screen bg-base-200 flex items-center justify-center p-4">
     <div class="w-full max-w-md">
       <!-- Logo / App name -->
       <div class="text-center mb-8">
-        <%= link_to root_path, class: "text-2xl font-bold text-primary" do %>
+        <%= link_to root_path, class: "storybook-brand text-2xl" do %>
           Parenting Connection
         <% end %>
         <p class="mt-2 text-sm text-base-content/60">
@@ -29,7 +29,7 @@
       <%= render "shared/flash" %>
 
       <!-- Auth card -->
-      <div class="card bg-base-100 shadow-lg">
+      <div class="storybook-surface card">
         <div class="card-body">
           <%= yield %>
         </div>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="starter_light">
+<html lang="en" data-theme="storybook_journal">
   <head>
     <%= display_meta_tags(
   site: "Parenting Connection",
@@ -19,7 +19,7 @@
     <%= stylesheet_link_tag "tailwind", "data-turbo-track": "reload" %>
     <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
   </head>
-  <body class="min-h-screen bg-base-100">
+  <body class="storybook-page min-h-screen bg-base-200">
     <%= render "shared/flash" %>
     <%= yield %>
   </body>

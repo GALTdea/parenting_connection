@@ -1,15 +1,16 @@
-<h2>Resend unlock instructions</h2>
+<%= form_for(resource, as: resource_name, url: unlock_path(resource_name), html: { method: :post, class: "space-y-5" }, data: { turbo: false }) do |f| %>
+  <div class="space-y-5">
+    <%= render "devise/shared/error_messages", resource: resource %>
+    <h2 class="text-center text-2xl font-semibold leading-tight text-base-content">Resend unlock instructions</h2>
 
-<%= form_for(resource, as: resource_name, url: unlock_path(resource_name), html: { method: :post }) do |f| %>
-  <%= render "devise/shared/error_messages", resource: resource %>
+    <div class="space-y-2">
+      <%= f.label :email, class: "label font-medium" %>
+      <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "input input-md w-full" %>
+    </div>
 
-  <div class="field">
-    <%= f.label :email %><br />
-    <%= f.email_field :email, autofocus: true, autocomplete: "email" %>
-  </div>
-
-  <div class="actions">
-    <%= f.submit "Resend unlock instructions" %>
+    <div>
+      <%= f.submit "Resend unlock instructions", class: "btn btn-primary w-full" %>
+    </div>
   </div>
 <% end %>
 

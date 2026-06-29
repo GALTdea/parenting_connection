@@ -2,7 +2,7 @@
 
 Status
 
-Brief drafted. Do not implement until reviewed and approved.
+Stage 10A implemented. Stage 10B-10E remain pending and should not be implemented until reviewed and approved.
 
 ---
 
@@ -721,6 +721,54 @@ Stage 10A should be considered complete only if:
 * Mobile layout remains usable.
 * Screenshots/manual review show clear movement toward Warm Storybook Journal.
 * Tests and RuboCop pass.
+
+---
+
+## Stage 10A Implementation Notes
+
+Implemented scope:
+
+* Added the `storybook_journal` theme hook to shared application, dashboard, Devise, and error layouts.
+* Replaced the old `starter_light` layout theme name rather than keeping it as an alias.
+* Added centralized journal palette tokens in `app/assets/tailwind/application.css`.
+* Added shared Warm Storybook Journal styles for app background, shell surfaces, cards, buttons, form controls, alerts, dropdowns, menu active states, and story symbols.
+* Kept Inter as the only font for Stage 10A.
+* Improved type hierarchy through shared heading/body line-height, weight, and spacing rules instead of introducing a new font.
+* Cleaned obvious auth/shared starter residue in Devise forms and shared Devise error/link partials.
+* Updated shared error pages to use the new theme and product title.
+* Added a non-durable generic child story-symbol fallback through `ApplicationHelper#storybook_child_symbol`.
+* Applied the story-symbol fallback only to the child list and child home as a simple visual foundation.
+
+Not changed:
+
+* No routes changed.
+* No data model changed.
+* No question selection logic changed.
+* No onboarding behavior changed.
+* No capture/archive behavior changed.
+* No AI behavior added.
+* No child photo upload added.
+* No parent-selected story-symbol setting added.
+* No durable avatar preferences added.
+* No dashboards, scores, streaks, badges, gamification, labels, or clinical language added.
+* Deeper `spaces`, `users`, subscriptions, and settings cleanup remains deferred to Stage 10D unless it affects shared layouts.
+
+Stage 10A verification performed:
+
+* `PATH="$HOME/.rbenv/shims:$PATH" bin/rails tailwindcss:build` passed.
+* Focused request specs passed: `spec/requests/devise/sessions_spec.rb`, `spec/requests/devise/passwords_spec.rb`, `spec/requests/devise/registrations_spec.rb`, `spec/requests/devise/protected_routes_spec.rb`, `spec/requests/child_profiles_spec.rb`, `spec/requests/first_question_preferences_spec.rb`, and `spec/requests/memory_responses_spec.rb`.
+* `PATH="$HOME/.rbenv/shims:$PATH" RUBOCOP_CACHE_ROOT=tmp/rubocop_cache bundle exec rubocop app/helpers/application_helper.rb` passed.
+* RuboCop was not run directly on ERB templates because this repo's RuboCop setup parses those files as Ruby and reports HTML syntax errors.
+
+Manual visual QA notes:
+
+* Screenshot set captured in `tmp/stage10a_screenshots`.
+* Browser audit confirmed `data-theme="storybook_journal"`, `tailwind-4ccb82b8.css`, primary `#6f8f72`, and parchment body background `rgb(247, 240, 227)`.
+* Mobile review covered login, child list, child home, first question setup, memory capture, memory archive, and memory detail.
+* Desktop review covered authenticated app shell, child list, child home, and memory archive.
+* Manual review confirmed the Stage 10A foundation feels warmer and less template-like through the parchment background, sage actions, softer paper surfaces, stronger type hierarchy, and generic child story-symbol treatment.
+* Known visual follow-up for Stage 10B: screen-specific composition and rhythm can still be improved, especially the capture and archive surfaces; Stage 10A intentionally stopped at shared theme/component foundations.
+* Screenshot capture used viewport screenshots because the local Chrome/Selenium driver does not support full-page screenshots in this environment.
 
 ---
 
