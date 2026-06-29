@@ -6,15 +6,18 @@
   First question
 <% end %>
 
-<div class="mx-auto w-full max-w-2xl">
-  <section class="rounded-lg bg-base-100 p-6 shadow-sm">
-    <div class="space-y-6">
-      <div class="space-y-2">
-        <p class="text-sm font-medium text-primary">First question</p>
-        <h1 class="text-3xl font-bold tracking-normal text-base-content">Let's choose a first question for <%= @child_profile.name %>.</h1>
-        <p class="text-base-content/70">
+<div class="ritual-stack mx-auto w-full max-w-3xl">
+  <section class="ritual-hero rounded-lg p-6 shadow-sm sm:p-8">
+    <div class="space-y-7">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-start">
+        <%= storybook_child_symbol(@child_profile, size_classes: "h-16 w-16 shrink-0") %>
+        <div class="space-y-2">
+          <p class="ritual-kicker">First question</p>
+          <h1 class="text-3xl font-bold leading-tight tracking-normal text-base-content sm:text-4xl">Let's choose a first question for <%= @child_profile.name %>.</h1>
+          <p class="max-w-2xl text-base leading-relaxed text-base-content/70 sm:text-lg">
           A few quick choices can help us start with something that feels natural. You can always choose another question.
-        </p>
+          </p>
+        </div>
       </div>
 
       <%= form_with(model: [ @child_profile, @first_question_preference ], url: child_profile_first_question_preference_path(@child_profile), method: :post, class: "space-y-6") do |form| %>
@@ -32,7 +35,7 @@
         <% end %>
 
         <fieldset class="space-y-3">
-          <legend class="font-semibold text-base-content">What kind of question might your child enjoy today?</legend>
+          <legend class="text-lg font-semibold text-base-content">What kind of question might your child enjoy today?</legend>
 
           <div class="grid gap-3 sm:grid-cols-2">
             <% [
@@ -43,7 +46,7 @@
               [ "thoughtful", "Something thoughtful" ],
               [ "surprise_me", "Surprise me" ]
             ].each do |value, label| %>
-              <label class="flex min-h-14 items-center gap-3 rounded-lg border border-base-300 p-3">
+              <label class="ritual-choice flex min-h-16 items-center gap-3 rounded-lg border p-4">
                 <%= form.radio_button :first_question_style, value, class: "radio radio-primary" %>
                 <span class="font-medium text-base-content"><%= label %></span>
               </label>
@@ -52,7 +55,7 @@
         </fieldset>
 
         <fieldset class="space-y-3">
-          <legend class="font-semibold text-base-content">How deep should the first question feel?</legend>
+          <legend class="text-lg font-semibold text-base-content">How deep should the first question feel?</legend>
 
           <div class="grid gap-3 sm:grid-cols-3">
             <% [
@@ -60,7 +63,7 @@
               [ "medium", "A little thoughtful" ],
               [ "meaningful", "Something meaningful" ]
             ].each do |value, label| %>
-              <label class="flex min-h-14 items-center gap-3 rounded-lg border border-base-300 p-3">
+              <label class="ritual-choice flex min-h-16 items-center gap-3 rounded-lg border p-4">
                 <%= form.radio_button :first_question_depth, value, class: "radio radio-primary" %>
                 <span class="font-medium text-base-content"><%= label %></span>
               </label>

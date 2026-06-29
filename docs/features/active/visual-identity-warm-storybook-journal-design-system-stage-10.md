@@ -2,7 +2,7 @@
 
 Status
 
-Stage 10A implemented. Stage 10B-10E remain pending and should not be implemented until reviewed and approved.
+Stage 10A and Stage 10B implemented. Stage 10C-10E remain pending and should not be implemented until reviewed and approved.
 
 ---
 
@@ -769,6 +769,44 @@ Manual visual QA notes:
 * Manual review confirmed the Stage 10A foundation feels warmer and less template-like through the parchment background, sage actions, softer paper surfaces, stronger type hierarchy, and generic child story-symbol treatment.
 * Known visual follow-up for Stage 10B: screen-specific composition and rhythm can still be improved, especially the capture and archive surfaces; Stage 10A intentionally stopped at shared theme/component foundations.
 * Screenshot capture used viewport screenshots because the local Chrome/Selenium driver does not support full-page screenshots in this environment.
+
+---
+
+## Stage 10B Implementation Notes
+
+Implemented scope:
+
+* Added shared ritual-screen classes in `app/assets/tailwind/application.css` for ritual hero surfaces, daily question cards, first-question choice tiles, and the voice recording panel.
+* Updated child home so the daily ritual has a warmer hero surface, larger child symbol, stronger hierarchy, and a more storybook-like today's question card.
+* Updated first question setup with the ritual hero treatment, child symbol fallback, warmer option tiles, and clearer section hierarchy.
+* Updated memory capture with the shared daily question card treatment when launched from today's selected question.
+* Updated the voice recording area with a more intentional panel, visible timer treatment, warm status surface, and preserved upload fallback.
+
+Not changed:
+
+* No routes changed.
+* No data model changed.
+* No question selection logic changed.
+* No onboarding behavior changed.
+* No capture behavior changed.
+* No voice recording controller behavior changed.
+* No copywriting pass was performed beyond existing text placement.
+* No AI, dashboard, scoring, streak, badge, gamification, label, or clinical concepts were added.
+
+Stage 10B verification performed:
+
+* `PATH="$HOME/.rbenv/shims:$PATH" bin/rails tailwindcss:build` passed.
+* Focused request specs passed: `spec/requests/child_profiles_spec.rb`, `spec/requests/first_question_preferences_spec.rb`, and `spec/requests/memory_responses_spec.rb`.
+* `PATH="$HOME/.rbenv/shims:$PATH" RUBOCOP_CACHE_ROOT=tmp/rubocop_cache bundle exec rubocop app/helpers/application_helper.rb` passed.
+
+Manual visual QA notes:
+
+* Screenshot set captured in `tmp/stage10b_screenshots`.
+* Browser audit confirmed `data-theme="storybook_journal"` and `tailwind-a80a757f.css`.
+* Mobile review covered child home, selected-question memory capture, scrolled voice recording area, and first question setup.
+* Desktop review covered child home, selected-question memory capture, and first question setup.
+* Manual review confirmed the core ritual screens now feel warmer and more emotionally centered, with the daily question card reading as the focal point instead of a generic form/card block.
+* Known visual follow-up for Stage 10C: archive and memory detail still need their own saved-story-fragment treatment.
 
 ---
 

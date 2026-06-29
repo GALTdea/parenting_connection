@@ -4,24 +4,24 @@
   <%= @child_profile.name %>
 <% end %>
 
-<div class="mx-auto flex w-full max-w-3xl flex-col gap-6">
-  <section class="rounded-lg bg-base-100 p-6 shadow-sm">
-    <div class="space-y-6">
-      <div class="flex items-start gap-4">
-        <%= storybook_child_symbol(@child_profile, size_classes: "h-14 w-14") %>
+<div class="ritual-stack mx-auto flex w-full max-w-3xl flex-col gap-6">
+  <section class="ritual-hero rounded-lg p-6 sm:p-8">
+    <div class="space-y-7">
+      <div class="flex items-start gap-4 sm:gap-5">
+        <%= storybook_child_symbol(@child_profile, size_classes: "h-16 w-16 shrink-0") %>
         <div class="space-y-2">
-          <p class="text-sm font-medium text-primary">Today's conversation</p>
-          <h1 class="text-3xl font-bold tracking-normal text-base-content"><%= @child_profile.name %></h1>
-          <p class="text-base-content/70">
+          <p class="ritual-kicker">Today's conversation</p>
+          <h1 class="text-4xl font-bold leading-tight tracking-normal text-base-content"><%= @child_profile.name %></h1>
+          <p class="max-w-xl text-lg leading-relaxed text-base-content/70">
             One small question can become a memory you both get to keep.
           </p>
         </div>
       </div>
 
       <% if @todays_question.present? %>
-        <div class="rounded-lg border border-base-300 bg-base-100 p-5">
-          <p class="text-sm font-medium text-base-content/60">Today's question</p>
-          <h2 class="mt-2 text-2xl font-semibold leading-snug text-base-content">
+        <div class="ritual-question-card rounded-lg py-6 pl-8 pr-5 sm:py-7 sm:pl-10 sm:pr-7">
+          <p class="ritual-kicker">Today's question</p>
+          <h2 class="mt-3 text-2xl font-semibold leading-snug text-base-content sm:text-3xl">
             <%= @todays_question_selection.presented_prompt.presence || @todays_question.prompt %>
           </h2>
         </div>
@@ -35,7 +35,7 @@
                 class: "btn btn-outline w-full sm:w-auto" %>
         </div>
       <% else %>
-        <div class="rounded-lg border border-dashed border-base-300 p-5">
+        <div class="rounded-lg border border-dashed border-base-300 p-5 sm:p-6">
           <h2 class="text-xl font-semibold text-base-content">No questions are ready yet</h2>
           <p class="mt-2 text-base-content/70">
             Add active daily questions before capturing a new memory.
@@ -45,10 +45,10 @@
     </div>
   </section>
 
-  <section class="rounded-lg bg-base-100 p-6 shadow-sm">
+  <section class="rounded-lg bg-base-100 p-6 shadow-sm sm:p-7">
     <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
       <div>
-        <p class="text-sm font-medium text-primary">Memory archive</p>
+        <p class="ritual-kicker">Memory archive</p>
         <h2 class="text-2xl font-semibold text-base-content">Recent memories</h2>
       </div>
 
@@ -94,10 +94,10 @@
     <% end %>
   </section>
 
-  <section class="rounded-lg bg-base-100 p-6 shadow-sm">
+  <section class="rounded-lg bg-base-100 p-6 shadow-sm sm:p-7">
     <div class="space-y-5">
       <div>
-        <p class="text-sm font-medium text-primary">Profile details</p>
+        <p class="ritual-kicker">Profile details</p>
         <h2 class="text-xl font-semibold text-base-content">About <%= @child_profile.name %></h2>
       </div>
 
