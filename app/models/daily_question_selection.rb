@@ -5,6 +5,7 @@ class DailyQuestionSelection < ApplicationRecord
     curated
     adapted_curated
     personalized_follow_up
+    first_question_setup
   ].freeze
 
   belongs_to :child_profile

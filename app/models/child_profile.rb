@@ -4,6 +4,7 @@ class ChildProfile < ApplicationRecord
   belongs_to :user
   has_many :memory_responses, dependent: :destroy
   has_many :daily_question_selections, dependent: :destroy
+  has_one :first_question_preference, dependent: :destroy
 
   validates :name, presence: true
   validates :birthday, presence: true

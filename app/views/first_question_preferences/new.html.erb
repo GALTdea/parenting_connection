@@ -1,0 +1,79 @@
+<% content_for :breadcrumb do %>
+  <%= link_to "Children", child_profiles_path, class: "link link-hover" %>
+  <span class="mx-2">/</span>
+  <%= link_to @child_profile.name, child_profile_path(@child_profile), class: "link link-hover" %>
+  <span class="mx-2">/</span>
+  First question
+<% end %>
+
+<div class="mx-auto w-full max-w-2xl">
+  <section class="rounded-lg bg-base-100 p-6 shadow-sm">
+    <div class="space-y-6">
+      <div class="space-y-2">
+        <p class="text-sm font-medium text-primary">First question</p>
+        <h1 class="text-3xl font-bold tracking-normal text-base-content">Let's choose a first question for <%= @child_profile.name %>.</h1>
+        <p class="text-base-content/70">
+          A few quick choices can help us start with something that feels natural. You can always choose another question.
+        </p>
+      </div>
+
+      <%= form_with(model: [ @child_profile, @first_question_preference ], url: child_profile_first_question_preference_path(@child_profile), method: :post, class: "space-y-6") do |form| %>
+        <% if @first_question_preference.errors.any? %>
+          <div class="alert alert-error">
+            <div>
+              <h2 class="font-semibold">Please choose the kind of first question you'd like.</h2>
+              <ul class="mt-2 list-disc pl-5 text-sm">
+                <% @first_question_preference.errors.full_messages.each do |message| %>
+                  <li><%= message %></li>
+                <% end %>
+              </ul>
+            </div>
+          </div>
+        <% end %>
+
+        <fieldset class="space-y-3">
+          <legend class="font-semibold text-base-content">What kind of question might your child enjoy today?</legend>
+
+          <div class="grid gap-3 sm:grid-cols-2">
+            <% [
+              [ "playful", "Something playful" ],
+              [ "imaginative", "Something imaginative" ],
+              [ "about_their_day", "Something about their day" ],
+              [ "about_family", "Something about family" ],
+              [ "thoughtful", "Something thoughtful" ],
+              [ "surprise_me", "Surprise me" ]
+            ].each do |value, label| %>
+              <label class="flex min-h-14 items-center gap-3 rounded-lg border border-base-300 p-3">
+                <%= form.radio_button :first_question_style, value, class: "radio radio-primary" %>
+                <span class="font-medium text-base-content"><%= label %></span>
+              </label>
+            <% end %>
+          </div>
+        </fieldset>
+
+        <fieldset class="space-y-3">
+          <legend class="font-semibold text-base-content">How deep should the first question feel?</legend>
+
+          <div class="grid gap-3 sm:grid-cols-3">
+            <% [
+              [ "light", "Light and fun" ],
+              [ "medium", "A little thoughtful" ],
+              [ "meaningful", "Something meaningful" ]
+            ].each do |value, label| %>
+              <label class="flex min-h-14 items-center gap-3 rounded-lg border border-base-300 p-3">
+                <%= form.radio_button :first_question_depth, value, class: "radio radio-primary" %>
+                <span class="font-medium text-base-content"><%= label %></span>
+              </label>
+            <% end %>
+          </div>
+        </fieldset>
+
+        <div class="flex flex-col-reverse gap-3 border-t border-base-200 pt-5 sm:flex-row sm:justify-end">
+          <%= link_to "Skip for now", child_profile_path(@child_profile), class: "btn btn-ghost w-full sm:w-auto" %>
+          <%= link_to "Surprise me", child_profile_path(@child_profile), class: "btn btn-outline w-full sm:w-auto" %>
+          <%= form.submit "Choose a first question", class: "btn btn-primary w-full sm:w-auto" %>
+        </div>
+      <% end %>
+    </div>
+  </section>
+</div>

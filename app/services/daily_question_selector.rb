@@ -7,9 +7,10 @@ class DailyQuestionSelector
   DEEP_QUESTION_COOLDOWN_DAYS = 7
   RELATIONSHIP_MIRROR_COOLDOWN_DAYS = 14
 
-  def initialize(child_profile:, date: Date.current)
+  def initialize(child_profile:, date: Date.current, first_question_preference: nil)
     @child_profile = child_profile
     @date = date
+    @first_question_preference = first_question_preference
   end
 
   def question
@@ -22,7 +23,7 @@ class DailyQuestionSelector
 
   private
 
-  attr_reader :child_profile, :date
+  attr_reader :child_profile, :date, :first_question_preference
 
   def existing_selection
     @existing_selection ||= child_profile.daily_question_selections
@@ -31,7 +32,23 @@ class DailyQuestionSelector
   end
 
   def create_selection
-    create_follow_up_selection || create_curated_selection
+    create_first_question_setup_selection || create_follow_up_selection || create_curated_selection
+  end
+
+  def create_first_question_setup_selection
+    return if first_question_preference.blank? || first_question_preference.surprise_me?
+
+    selected_question = first_question_setup_question
+    return if selected_question.blank?
+
+    DailyQuestionSelection.create!(
+      child_profile: child_profile,
+      daily_question: selected_question,
+      selected_on: date,
+      source_type: "first_question_setup"
+    )
+  rescue ActiveRecord::RecordNotUnique, ActiveRecord::RecordInvalid
+    child_profile.daily_question_selections.find_by(selected_on: date)
   end
 
   def create_follow_up_selection
@@ -70,6 +87,50 @@ class DailyQuestionSelector
       rhythm_aware_question_from(age_eligible_questions) ||
       rhythm_aware_question_from(all_age_questions_without_recent_repeats) ||
       question_from(active_questions)
+  end
+
+  def first_question_setup_question
+    rhythm_aware_question_from(first_question_preferred_scope(age_eligible_questions_without_recent_repeats)) ||
+      rhythm_aware_question_from(first_question_preferred_scope(age_eligible_questions)) ||
+      rhythm_aware_question_from(first_question_preferred_scope(all_age_questions_without_recent_repeats)) ||
+      question_for_new_selection
+  end
+
+  def first_question_preferred_scope(scope)
+    [
+      first_question_style_and_depth_scope(scope),
+      first_question_style_scope(scope),
+      first_question_depth_scope(scope)
+    ].find(&:exists?) || DailyQuestion.none
+  end
+
+  def first_question_style_and_depth_scope(scope)
+    first_question_depth_scope(first_question_style_scope(scope))
+  end
+
+  def first_question_style_scope(scope)
+    families = first_question_preference.preferred_question_families
+    goals = first_question_preference.preferred_conversation_goals
+
+    return scope if families.empty? && goals.empty?
+
+    style_scope = scope.none
+    style_scope = style_scope.or(scope.where(question_family: families)) if families.any?
+    style_scope = style_scope.or(scope.where(conversation_goal: goals)) if goals.any?
+    first_question_age_safety_scope(style_scope)
+  end
+
+  def first_question_depth_scope(scope)
+    depths = first_question_preference.preferred_question_depths
+    return scope if depths.empty?
+
+    first_question_age_safety_scope(scope.where(question_depth: depths))
+  end
+
+  def first_question_age_safety_scope(scope)
+    return scope unless child_profile.age_on(date).to_i < 10
+
+    scope.where.not(question_family: "relationship_mirror", question_depth: "deep")
   end
 
   def rhythm_aware_question_from(scope)

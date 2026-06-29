@@ -376,6 +376,132 @@ RSpec.describe DailyQuestionSelector do
       expect(question).to eq(all_age_question)
     end
 
+    it 'uses first question setup preferences to select a matching approved prompt' do
+      child_profile = create(:child_profile)
+      preference = build(:first_question_preference,
+        child_profile: child_profile,
+        first_question_style: "playful",
+        first_question_depth: "light")
+      matching_question = create(:daily_question,
+        prompt: "If today had a funny sound effect, what would it be?",
+        question_family: "silly_to_deep",
+        question_depth: "light",
+        conversation_goal: "laughter",
+        position: 1)
+      create(:daily_question,
+        prompt: "What ordinary thing should we remember today?",
+        question_family: "memory_preserving",
+        question_depth: "medium",
+        conversation_goal: "memory",
+        position: 2)
+
+      question = described_class.new(
+        child_profile: child_profile,
+        date: Date.new(2026, 6, 26),
+        first_question_preference: preference
+      ).question
+      selection = child_profile.daily_question_selections.find_by!(selected_on: Date.new(2026, 6, 26))
+
+      expect(question).to eq(matching_question)
+      expect(selection.source_type).to eq("first_question_setup")
+      expect(selection.presented_prompt).to eq(matching_question.prompt)
+    end
+
+    it 'maps meaningful first question setup depth to medium prompts' do
+      child_profile = create(:child_profile)
+      preference = build(:first_question_preference,
+        child_profile: child_profile,
+        first_question_style: "thoughtful",
+        first_question_depth: "meaningful")
+      medium_question = create(:daily_question,
+        prompt: "What is something you are starting to care about?",
+        question_family: "becoming",
+        question_depth: "medium",
+        conversation_goal: "reflection",
+        position: 1)
+      create(:daily_question,
+        prompt: "What is something you think about but do not usually say?",
+        question_family: "inner_world",
+        question_depth: "deep",
+        conversation_goal: "reflection",
+        min_age_years: 10,
+        position: 2)
+
+      question = described_class.new(
+        child_profile: child_profile,
+        date: Date.new(2026, 6, 26),
+        first_question_preference: preference
+      ).question
+
+      expect(question).to eq(medium_question)
+    end
+
+    it 'uses normal selector behavior when first question setup chooses surprise me' do
+      child_profile = create(:child_profile)
+      preference = build(:first_question_preference,
+        child_profile: child_profile,
+        first_question_style: "surprise_me",
+        first_question_depth: "light")
+      normal_question = create(:daily_question, prompt: "What made you smile today?", position: 1)
+
+      question = described_class.new(
+        child_profile: child_profile,
+        date: Date.new(2026, 6, 26),
+        first_question_preference: preference
+      ).question
+      selection = child_profile.daily_question_selections.find_by!(selected_on: Date.new(2026, 6, 26))
+
+      expect(question).to eq(normal_question)
+      expect(selection.source_type).to eq("curated")
+    end
+
+    it 'falls back to normal rhythm-aware selection when setup preferences cannot be matched' do
+      child_profile = create(:child_profile)
+      preference = build(:first_question_preference,
+        child_profile: child_profile,
+        first_question_style: "about_family",
+        first_question_depth: "medium")
+      fallback_question = create(:daily_question,
+        prompt: "What made you smile today?",
+        question_family: "inner_world",
+        question_depth: "light",
+        conversation_goal: "storytelling")
+
+      question = described_class.new(
+        child_profile: child_profile,
+        date: Date.new(2026, 6, 26),
+        first_question_preference: preference
+      ).question
+
+      expect(question).to eq(fallback_question)
+    end
+
+    it 'does not replace an existing same-day selection with setup preferences' do
+      child_profile = create(:child_profile)
+      preference = build(:first_question_preference,
+        child_profile: child_profile,
+        first_question_style: "playful",
+        first_question_depth: "light")
+      selected_question = create(:daily_question, prompt: "What felt cozy today?")
+      existing_selection = create(:daily_question_selection,
+        child_profile: child_profile,
+        daily_question: selected_question,
+        selected_on: Date.new(2026, 6, 26))
+      create(:daily_question,
+        prompt: "If today had a funny sound effect, what would it be?",
+        question_family: "silly_to_deep",
+        conversation_goal: "laughter")
+
+      question = described_class.new(
+        child_profile: child_profile,
+        date: Date.new(2026, 6, 26),
+        first_question_preference: preference
+      ).question
+
+      expect(question).to eq(selected_question)
+      expect(child_profile.daily_question_selections.where(selected_on: Date.new(2026, 6, 26))).to contain_exactly(existing_selection)
+    end
+
     def create_memory_response(child_profile:, daily_question: create(:daily_question), answered_on:)
       create(:memory_response,
         child_profile: child_profile,

@@ -58,7 +58,7 @@ RSpec.describe "/child_profiles", type: :request do
         }
       end.to change(user.child_profiles, :count).by(1)
 
-      expect(response).to redirect_to(child_profile_url(ChildProfile.last))
+      expect(response).to redirect_to(new_child_profile_first_question_preference_url(ChildProfile.last))
       expect(flash[:notice]).to eq("Avery's memory archive is ready.")
       expect(ChildProfile.last.user).to eq(user)
     end

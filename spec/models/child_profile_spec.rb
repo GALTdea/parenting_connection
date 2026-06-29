@@ -9,6 +9,10 @@ RSpec.describe ChildProfile, type: :model do
     it 'has many memory responses' do
       expect(ChildProfile.reflect_on_association(:memory_responses).macro).to eq(:has_many)
     end
+
+    it 'has one first question preference' do
+      expect(ChildProfile.reflect_on_association(:first_question_preference).macro).to eq(:has_one)
+    end
   end
 
   describe 'validations' do

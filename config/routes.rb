@@ -3,6 +3,7 @@ Rails.application.routes.draw do
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
   resources :child_profiles do
+    resource :first_question_preference, only: %i[new create]
     resources :memory_responses, only: %i[index show new create] do
       member do
         get :voice_recording

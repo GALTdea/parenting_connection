@@ -33,7 +33,8 @@ class ChildProfilesController < ApplicationController
     authorize @child_profile
 
     if @child_profile.save
-      redirect_to @child_profile, notice: "#{@child_profile.name}'s memory archive is ready."
+      redirect_to new_child_profile_first_question_preference_path(@child_profile),
+        notice: "#{@child_profile.name}'s memory archive is ready."
     else
       render :new, status: :unprocessable_entity
     end

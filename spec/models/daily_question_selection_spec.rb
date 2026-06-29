@@ -33,6 +33,12 @@ RSpec.describe DailyQuestionSelection, type: :model do
       expect(selection.errors[:source_type]).to include("is not included in the list")
     end
 
+    it 'allows first question setup as an internal source type' do
+      selection = build(:daily_question_selection, source_type: "first_question_setup")
+
+      expect(selection).to be_valid
+    end
+
     it 'allows a source memory from the same child profile' do
       child_profile = create(:child_profile)
       source_memory = create(:memory_response, child_profile: child_profile)

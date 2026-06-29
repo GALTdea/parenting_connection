@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_06_28_001452) do
+ActiveRecord::Schema[8.1].define(version: 2026_06_29_000000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -97,6 +97,16 @@ ActiveRecord::Schema[8.1].define(version: 2026_06_28_001452) do
     t.index ["active", "position"], name: "index_daily_questions_on_active_and_position"
     t.index ["prompt"], name: "index_daily_questions_on_prompt", unique: true
     t.index ["slug"], name: "index_daily_questions_on_slug", unique: true
+  end
+
+  create_table "first_question_preferences", force: :cascade do |t|
+    t.bigint "child_profile_id", null: false
+    t.datetime "completed_at", null: false
+    t.datetime "created_at", null: false
+    t.string "first_question_depth", null: false
+    t.string "first_question_style", null: false
+    t.datetime "updated_at", null: false
+    t.index ["child_profile_id"], name: "index_first_question_preferences_on_child_profile_id", unique: true
   end
 
   create_table "friendly_id_slugs", force: :cascade do |t|
@@ -205,6 +215,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_06_28_001452) do
   add_foreign_key "daily_question_selections", "child_profiles"
   add_foreign_key "daily_question_selections", "daily_questions"
   add_foreign_key "daily_question_selections", "memory_responses", column: "source_memory_response_id"
+  add_foreign_key "first_question_preferences", "child_profiles"
   add_foreign_key "memory_responses", "child_profiles"
   add_foreign_key "memory_responses", "daily_questions"
   add_foreign_key "roles", "spaces"
