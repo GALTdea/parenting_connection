@@ -2,6 +2,10 @@
 
 class DailyQuestionSelector
   RECENT_REPEAT_WINDOW_DAYS = 14
+  RECENT_FAMILY_WINDOW_DAYS = 1
+  RECENT_GOAL_WINDOW_DAYS = 2
+  DEEP_QUESTION_COOLDOWN_DAYS = 7
+  RELATIONSHIP_MIRROR_COOLDOWN_DAYS = 14
 
   def initialize(child_profile:, date: Date.current)
     @child_profile = child_profile
@@ -62,10 +66,41 @@ class DailyQuestionSelector
   end
 
   def question_for_new_selection
-    question_from(age_eligible_questions_without_recent_repeats) ||
-      question_from(age_eligible_questions) ||
-      question_from(all_age_questions_without_recent_repeats) ||
+    rhythm_aware_question_from(age_eligible_questions_without_recent_repeats) ||
+      rhythm_aware_question_from(age_eligible_questions) ||
+      rhythm_aware_question_from(all_age_questions_without_recent_repeats) ||
       question_from(active_questions)
+  end
+
+  def rhythm_aware_question_from(scope)
+    rhythm_scopes_for(scope).each do |rhythm_scope|
+      question = question_from(rhythm_scope)
+      return question if question.present?
+    end
+
+    nil
+  end
+
+  def rhythm_scopes_for(scope)
+    [
+      without_recent_relationship_mirror(
+        without_recent_deep_questions(
+          without_recent_question_families(
+            without_recent_conversation_goals(scope)
+          )
+        )
+      ),
+      without_recent_relationship_mirror(
+        without_recent_deep_questions(
+          without_recent_question_families(scope)
+        )
+      ),
+      without_recent_relationship_mirror(
+        without_recent_deep_questions(scope)
+      ),
+      without_recent_relationship_mirror(scope),
+      scope
+    ]
   end
 
   def question_from(scope)
@@ -102,12 +137,84 @@ class DailyQuestionSelector
     scope.where.not(id: recent_ids)
   end
 
+  def without_recent_question_families(scope)
+    recent_families = recent_question_families
+    return scope if recent_families.empty?
+
+    scope.where.not(question_family: recent_families)
+  end
+
+  def without_recent_conversation_goals(scope)
+    recent_goals = recent_conversation_goals
+    return scope if recent_goals.empty?
+
+    scope.where.not(conversation_goal: recent_goals)
+  end
+
+  def without_recent_deep_questions(scope)
+    return scope unless recent_deep_question?
+
+    scope.where.not(question_depth: "deep")
+  end
+
+  def without_recent_relationship_mirror(scope)
+    return scope unless recent_relationship_mirror_question?
+
+    scope.where.not(question_family: "relationship_mirror")
+  end
+
   def recent_daily_question_ids
     @recent_daily_question_ids ||= child_profile.daily_question_selections
       .where(selected_on: (date - RECENT_REPEAT_WINDOW_DAYS)...date)
       .order(selected_on: :desc, created_at: :desc)
       .limit(RECENT_REPEAT_WINDOW_DAYS)
       .pluck(:daily_question_id)
+  end
+
+  def recent_question_families
+    @recent_question_families ||= recent_question_values(
+      :question_family,
+      window_days: RECENT_FAMILY_WINDOW_DAYS
+    )
+  end
+
+  def recent_conversation_goals
+    @recent_conversation_goals ||= recent_question_values(
+      :conversation_goal,
+      window_days: RECENT_GOAL_WINDOW_DAYS
+    )
+  end
+
+  def recent_deep_question?
+    return @recent_deep_question if defined?(@recent_deep_question)
+
+    @recent_deep_question = recent_questions(window_days: DEEP_QUESTION_COOLDOWN_DAYS)
+      .where(question_depth: "deep")
+      .exists?
+  end
+
+  def recent_relationship_mirror_question?
+    return @recent_relationship_mirror_question if defined?(@recent_relationship_mirror_question)
+
+    @recent_relationship_mirror_question = recent_questions(window_days: RELATIONSHIP_MIRROR_COOLDOWN_DAYS)
+      .where(question_family: "relationship_mirror")
+      .exists?
+  end
+
+  def recent_question_values(attribute, window_days:)
+    recent_questions(window_days: window_days)
+      .distinct
+      .pluck(attribute)
+      .compact
+  end
+
+  def recent_questions(window_days:)
+    DailyQuestion
+      .joins(:daily_question_selections)
+      .where(daily_question_selections: {
+        child_profile_id: child_profile.id,
+        selected_on: (date - window_days)...date
+      })
   end
 
   def selection_offset_for(question_count)

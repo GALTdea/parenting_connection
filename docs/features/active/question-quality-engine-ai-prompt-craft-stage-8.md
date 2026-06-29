@@ -2,7 +2,7 @@
 
 Status
 
-Stage 8A, Stage 8B, and Stage 8C implemented. Stage 8D and later remain draft; do not implement later slices until reviewed and approved.
+Stage 8A, Stage 8B, and Stage 8C implemented. Stage 8D metadata-aware daily question rhythm is implemented as the next non-AI selector slice. Later AI-assisted slices remain deferred; do not implement them until reviewed and approved.
 
 ---
 
@@ -757,20 +757,31 @@ Stage 8C: Question Quality Evaluator
 * Keep evaluator output internal.
 * Do not block the ritual unless a prompt is unsafe or inactive.
 
-Stage 8D: AI-Assisted Candidate Generation
+Stage 8D: Metadata-Aware Daily Question Rhythm
+
+* Use existing internal question metadata to create a healthier rhythm across daily selections.
+* Continue selecting only from approved curated prompts.
+* Preserve one stable same-day question per child/date.
+* Treat `question_family`, `question_depth`, and `conversation_goal` as soft selector constraints.
+* Avoid exact recent repeats, consecutive family repetition, goal repetition, deep prompt clustering, and relationship mirror clustering when safe alternatives exist.
+* Relax rhythm constraints gracefully when the eligible library is too small.
+* Do not generate new prompts.
+* Do not add AI calls, parent-facing scores, dashboards, or new persistence.
+
+Stage 8E: AI-Assisted Candidate Generation
 
 * Generate candidate prompts from approved patterns.
 * Store as draft or inactive until reviewed.
 * Include prompt version, source, quality rationale, and safety notes.
 * Do not auto-show unreviewed AI prompts.
 
-Stage 8E: AI-Assisted Daily Selection
+Stage 8F: AI-Assisted Daily Selection
 
 * Use age, category balance, prompt history, and safe context to select from approved prompts.
 * Fallback to deterministic selection.
 * Do not generate a brand-new daily question at request time for direct parent display.
 
-Stage 8F: AI-Assisted Follow-Up Adaptation
+Stage 8G: AI-Assisted Follow-Up Adaptation
 
 * Adapt curated follow-up templates using limited safe context.
 * Keep parent-controlled.
@@ -779,11 +790,11 @@ Stage 8F: AI-Assisted Follow-Up Adaptation
 
 Recommended smallest first implementation slice:
 
-Start with Stage 8A only. Define the internal rubric in code-adjacent documentation, tighten `DailyQuestion` metadata if needed, and prepare the library for higher-quality curation. This gives the product a stronger question engine without introducing AI calls, generated content, new privacy exposure, or complex personalization.
+After Stage 8A-8C, implement Stage 8D as a small selector change. Use recent `DailyQuestionSelection` history and existing `DailyQuestion` metadata to filter approved curated candidates before deterministic selection. Do not add new tables, parent controls, AI generation, or parent-facing rhythm labels.
 
 Challenge note:
 
-The tempting larger version would add AI generation, parent feedback loops, adaptive personalization, and prompt analytics at once. That would move the product toward an optimization system before the editorial foundation is ready. Stage 8 should first prove that better reviewed questions can improve the ritual.
+The tempting larger version would add AI generation, parent feedback loops, adaptive personalization, and prompt analytics at once. That would move the product toward an optimization system before the editorial foundation is ready. Stage 8 should first prove that better reviewed questions and better deterministic pacing can improve the ritual.
 
 ---
 
@@ -854,24 +865,54 @@ Stage 8C added a deterministic, internal-only question quality evaluator:
 * Evaluator output is not exposed in parent-facing UI and does not run on parent requests.
 * No AI calls, AI-assisted evaluation, AI-generated prompts, AI candidate storage, summaries, Living Portrait, Parent Reflection Coach, parent debrief, dashboards, scores, streaks, badges, labels, or clinical language were introduced.
 
+---
+
+Stage 8D Implementation Notes
+
+Stage 8D added deterministic, metadata-aware rhythm to curated daily question selection:
+
+* `DailyQuestionSelector` still returns an existing same-day selection before any new selection logic runs.
+* Stage 7C personalized follow-up selection still runs before curated selection and remains occasional.
+* New curated selections still use `DailyQuestion.approved_for_selection`, so only active, approved prompts can be newly selected.
+* Age-eligible prompts remain preferred, all-age prompts remain fallback, and deterministic child/date selection remains intact.
+* Recent exact prompt repeats are avoided first using the existing 14-day repeat window.
+* Recent `question_family` values are avoided on consecutive days when alternatives exist.
+* Recent `conversation_goal` values are avoided over a short window when alternatives exist.
+* Deep prompts are avoided when another deep prompt appeared in the last 7 days.
+* `relationship_mirror` prompts are avoided when another relationship mirror prompt appeared in the last 14 days.
+* Rhythm rules are soft. If no candidate remains, the selector relaxes goal, family, depth, relationship mirror, age specificity, and repeat constraints through the existing fallback chain.
+* Personalized follow-up selections count toward rhythm history through their associated source `DailyQuestion` metadata.
+* No new fields, migrations, scoring tables, rhythm state tables, dashboards, parent-facing labels, AI calls, AI-generated prompts, summaries, Living Portrait, Parent Reflection Coach, parent debrief, streaks, badges, or gamification were introduced.
+
+Stage 8D test coverage verifies:
+
+* Existing same-day selections remain stable.
+* Curated selections still store source metadata and prompt snapshots.
+* Inactive and unapproved prompts are not newly selected.
+* Recent exact prompts are avoided when alternatives exist.
+* Same-family, same-goal, deep, and relationship mirror clustering are avoided when alternatives exist.
+* Personalized follow-up selections count toward rhythm history.
+* Rhythm filters and exact-repeat filters relax when the eligible library is too small.
+* All-age fallback still works.
+
 Deferred:
 
-* Stage 8D AI-assisted candidate generation.
-* Stage 8E AI-assisted daily selection.
-* Stage 8F AI-assisted follow-up adaptation.
+* Stage 8E AI-assisted candidate generation.
+* Stage 8F AI-assisted daily selection.
+* Stage 8G AI-assisted follow-up adaptation.
 * Any internal/admin review UI or rake task for evaluator reporting.
 
 ---
 
 Verification Plan
 
-For documentation-only Stage 8 brief:
+For documentation-only future brief updates:
 
 * Verify the brief exists under `docs/features/active/`.
 * Verify it agrees with `docs/product/product-principles.md`, `docs/product/mvp-product-goal.md`, `docs/features/_constraints.md`, and `docs/architecture/ai-architecture.md`.
-* Verify no app behavior, models, migrations, routes, views, jobs, or services were changed.
+* Verify no app behavior, models, migrations, routes, views, jobs, or services were changed unless the slice has moved from brief to implementation.
 
-For future Stage 8A implementation:
+For Stage 8 selector implementation:
 
 * Run focused model and service specs for any `DailyQuestion` metadata changes.
 * Run daily question selector specs if eligibility or rotation changes.

@@ -177,6 +177,160 @@ RSpec.describe DailyQuestionSelector do
       expect(question).to eq(alternative_question)
     end
 
+    it 'avoids repeating the same question family on consecutive days when alternatives exist' do
+      child_profile = create(:child_profile)
+      recent_question = create(:daily_question,
+        prompt: "What made you smile today?",
+        question_family: "inner_world",
+        position: 1)
+      same_family_question = create(:daily_question,
+        prompt: "What felt cozy today?",
+        question_family: "inner_world",
+        position: 2)
+      different_family_question = create(:daily_question,
+        prompt: "If your room had a secret door, where would it lead?",
+        question_family: "imagination_doorway",
+        conversation_goal: "imagination",
+        position: 3)
+      create(:daily_question_selection,
+        child_profile: child_profile,
+        daily_question: recent_question,
+        selected_on: Date.new(2026, 6, 25))
+
+      question = described_class.new(child_profile: child_profile, date: Date.new(2026, 6, 26)).question
+
+      expect(question).to eq(different_family_question)
+      expect(question).not_to eq(same_family_question)
+    end
+
+    it 'avoids repeating the same conversation goal when alternatives exist' do
+      child_profile = create(:child_profile)
+      recent_question = create(:daily_question,
+        prompt: "What made you smile today?",
+        question_family: "inner_world",
+        conversation_goal: "storytelling",
+        position: 1)
+      same_goal_question = create(:daily_question,
+        prompt: "If today became a story, what would the title be?",
+        question_family: "imagination_doorway",
+        conversation_goal: "storytelling",
+        position: 2)
+      different_goal_question = create(:daily_question,
+        prompt: "What tiny thing are you glad happened today?",
+        question_family: "memory_preserving",
+        conversation_goal: "gratitude",
+        position: 3)
+      create(:daily_question_selection,
+        child_profile: child_profile,
+        daily_question: recent_question,
+        selected_on: Date.new(2026, 6, 25))
+
+      question = described_class.new(child_profile: child_profile, date: Date.new(2026, 6, 26)).question
+
+      expect(question).to eq(different_goal_question)
+      expect(question).not_to eq(same_goal_question)
+    end
+
+    it 'avoids deep questions inside the cooldown window when alternatives exist' do
+      child_profile = create(:child_profile)
+      recent_question = create(:daily_question,
+        prompt: "What kind of person do you hope you are becoming?",
+        question_family: "becoming",
+        question_depth: "deep",
+        conversation_goal: "reflection",
+        min_age_years: 10,
+        position: 1)
+      deep_question = create(:daily_question,
+        prompt: "What is something you think about but do not usually say?",
+        question_family: "inner_world",
+        question_depth: "deep",
+        conversation_goal: "curiosity",
+        min_age_years: 10,
+        position: 2)
+      light_question = create(:daily_question,
+        prompt: "What made you laugh today?",
+        question_family: "silly_to_deep",
+        question_depth: "light",
+        conversation_goal: "laughter",
+        position: 3)
+      create(:daily_question_selection,
+        child_profile: child_profile,
+        daily_question: recent_question,
+        selected_on: Date.new(2026, 6, 20))
+
+      question = described_class.new(child_profile: child_profile, date: Date.new(2026, 6, 26)).question
+
+      expect(question).to eq(light_question)
+      expect(question).not_to eq(deep_question)
+    end
+
+    it 'avoids relationship mirror questions inside the cooldown window when alternatives exist' do
+      child_profile = create(:child_profile)
+      recent_question = create(:daily_question,
+        prompt: "When do you feel like I really understand you?",
+        question_family: "relationship_mirror",
+        question_depth: "deep",
+        conversation_goal: "connection",
+        min_age_years: 8,
+        position: 1)
+      relationship_question = create(:daily_question,
+        prompt: "What memory with me should we never forget?",
+        question_family: "relationship_mirror",
+        question_depth: "medium",
+        conversation_goal: "connection",
+        min_age_years: 7,
+        position: 2)
+      memory_question = create(:daily_question,
+        prompt: "What ordinary thing from today should we save before we forget it?",
+        question_family: "memory_preserving",
+        question_depth: "light",
+        conversation_goal: "memory",
+        position: 3)
+      create(:daily_question_selection,
+        child_profile: child_profile,
+        daily_question: recent_question,
+        selected_on: Date.new(2026, 6, 13))
+
+      question = described_class.new(child_profile: child_profile, date: Date.new(2026, 6, 26)).question
+
+      expect(question).to eq(memory_question)
+      expect(question).not_to eq(relationship_question)
+    end
+
+    it 'counts personalized follow-up selections toward rhythm history' do
+      child_profile = create(:child_profile)
+      recent_follow_up_question = create(:daily_question,
+        prompt: "When do you feel like I really understand you?",
+        question_family: "relationship_mirror",
+        question_depth: "deep",
+        conversation_goal: "connection",
+        min_age_years: 8,
+        position: 1)
+      relationship_question = create(:daily_question,
+        prompt: "What memory with me should we never forget?",
+        question_family: "relationship_mirror",
+        question_depth: "medium",
+        conversation_goal: "connection",
+        min_age_years: 7,
+        position: 2)
+      lighter_question = create(:daily_question,
+        prompt: "If today had a funny sound effect, what would it be?",
+        question_family: "silly_to_deep",
+        question_depth: "light",
+        conversation_goal: "laughter",
+        position: 3)
+      create(:daily_question_selection,
+        child_profile: child_profile,
+        daily_question: recent_follow_up_question,
+        source_type: "personalized_follow_up",
+        selected_on: Date.new(2026, 6, 20))
+
+      question = described_class.new(child_profile: child_profile, date: Date.new(2026, 6, 26)).question
+
+      expect(question).to eq(lighter_question)
+      expect(question).not_to eq(relationship_question)
+    end
+
     it 'relaxes recent-repeat avoidance when the eligible library is too small' do
       child_profile = create(:child_profile)
       recent_question = create(:daily_question, prompt: "What made you smile today?", position: 1)
@@ -188,6 +342,28 @@ RSpec.describe DailyQuestionSelector do
       question = described_class.new(child_profile: child_profile, date: Date.new(2026, 6, 26)).question
 
       expect(question).to eq(recent_question)
+    end
+
+    it 'relaxes rhythm filters when the eligible library is too small' do
+      child_profile = create(:child_profile)
+      recent_question = create(:daily_question,
+        prompt: "What made you smile today?",
+        question_family: "inner_world",
+        conversation_goal: "storytelling",
+        position: 1)
+      same_family_question = create(:daily_question,
+        prompt: "What felt cozy today?",
+        question_family: "inner_world",
+        conversation_goal: "storytelling",
+        position: 2)
+      create(:daily_question_selection,
+        child_profile: child_profile,
+        daily_question: recent_question,
+        selected_on: Date.new(2026, 6, 25))
+
+      question = described_class.new(child_profile: child_profile, date: Date.new(2026, 6, 26)).question
+
+      expect(question).to eq(same_family_question)
     end
 
     it 'uses all-age fallback when age-specific prompts do not match' do
