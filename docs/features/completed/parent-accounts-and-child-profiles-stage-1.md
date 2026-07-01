@@ -169,6 +169,7 @@ The stage is successful when a new parent can:
 Acceptance Criteria
 
 * Parent account flow works using the existing Devise implementation.
+* Newly registered parents are sent directly to child profile creation.
 * Parent can create, view, edit, and list child profiles.
 * Parent cannot access another parent’s child profiles.
 * Child profile forms validate required fields.
@@ -211,6 +212,7 @@ Verify:
 Implementation Decisions
 
 * The existing User model was retained as the authenticated parent account.
+* After sign up, new parents are redirected to `/child_profiles/new` so the first-run flow immediately continues into creating a child profile.
 * ChildProfile belongs directly to User for Stage 1.
 * The existing Space model remains untouched and unused for child profiles.
 * Numeric child profile IDs are sufficient for this private authenticated resource; FriendlyId was not adopted.

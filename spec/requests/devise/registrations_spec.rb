@@ -28,9 +28,9 @@ RSpec.describe "Devise Registrations", type: :request do
         }.to change(User, :count).by(1)
       end
 
-      it "redirects after successful registration" do
+      it "redirects to child profile creation after successful registration" do
         post user_registration_path, params: valid_params
-        expect(response).to redirect_to(root_path)
+        expect(response).to redirect_to(new_child_profile_path)
       end
     end
 
