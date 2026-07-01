@@ -2,7 +2,7 @@
 
 Status
 
-Stage 10A and Stage 10B implemented. Stage 10C-10E remain pending and should not be implemented until reviewed and approved.
+Stage 10A, Stage 10B, and Stage 10C implemented. Stage 10D-10E remain pending and should not be implemented until reviewed and approved.
 
 ---
 
@@ -807,6 +807,42 @@ Manual visual QA notes:
 * Desktop review covered child home, selected-question memory capture, and first question setup.
 * Manual review confirmed the core ritual screens now feel warmer and more emotionally centered, with the daily question card reading as the focal point instead of a generic form/card block.
 * Known visual follow-up for Stage 10C: archive and memory detail still need their own saved-story-fragment treatment.
+
+---
+
+## Stage 10C Implementation Notes
+
+Implemented scope:
+
+* Added shared keepsake classes in `app/assets/tailwind/application.css` for archive intro surfaces, month labels, subtle timeline rhythm, memory fragments, memory motifs, preserved memory pages, voice playback, and empty archive states.
+* Updated the memory archive so it feels warm, chronological, and meaningful without becoming dense, analytical, or overdecorated.
+* Updated memory cards to read as saved journal fragments with soft date labels and small text/voice motifs.
+* Updated the empty archive state with a warmer keepsake tone while preserving the existing capture navigation.
+* Updated the memory detail page to feel like a preserved page, with voice playback presented as part of the memory rather than a file attachment.
+* Covered text-only, voice-only, and mixed text-plus-voice memory states.
+
+Not changed:
+
+* No routes changed.
+* No data model changed.
+* No capture behavior changed.
+* No voice recording or playback behavior changed.
+* No question metadata was exposed.
+* No analytics, tables, badges, streaks, gamification, or clinical labels were added.
+
+Stage 10C verification performed:
+
+* `PATH="$HOME/.rbenv/shims:$PATH" bin/rails tailwindcss:build` passed.
+* Focused request specs passed: `spec/requests/memory_responses_spec.rb`.
+
+Manual visual QA notes:
+
+* Screenshot set captured in `tmp/stage10c_screenshots`.
+* Browser audit confirmed `data-theme="storybook_journal"` and `tailwind-5a43eec6.css`.
+* Mobile review covered populated archive, empty archive, text-only detail, voice-only detail, and mixed text-plus-voice detail.
+* Desktop review covered populated archive and memory detail variants.
+* Manual review confirmed the archive now reads as a keepsake timeline and the detail page reads as a preserved page.
+* Known visual follow-up for Stage 10D: landing, auth, navigation, account menu, flash messages, and remaining shared shell polish are still pending.
 
 ---
 
