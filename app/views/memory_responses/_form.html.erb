@@ -28,16 +28,16 @@
     </section>
   <% end %>
 
-  <div class="form-control w-full">
+  <div class="form-control w-full overflow-hidden [contain:inline-size]">
     <%= form.label :daily_question_id,
           selected_daily_question.present? ? "Use a different question" : "Question",
           class: "label font-medium" %>
     <%= form.collection_select :daily_question_id,
           daily_questions,
           :id,
-          :prompt,
+          ->(daily_question) { truncate(daily_question.prompt, length: 40, separator: " ") },
           { prompt: selected_daily_question.present? ? nil : "Choose a question" },
-          class: "select select-bordered w-full" %>
+          class: "select select-bordered min-w-0 w-full max-w-full" %>
   </div>
 
   <div class="form-control w-full">

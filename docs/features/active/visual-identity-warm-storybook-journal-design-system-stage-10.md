@@ -884,6 +884,29 @@ Manual visual QA notes:
 
 ---
 
+## Stage 10E Implementation Notes
+
+Implemented scope:
+
+* Performed mobile QA across signup, login, create child, first question setup, child home, capture, save confirmation, archive, memory detail, multi-child switching, no-photo fallback, and voice playback surfaces.
+* Added a repeatable Stage 10E capture harness in `tmp/stage10e_capture.rb` for local visual review. The script prepares a narrow QA account, captures the checklist screens at mobile viewport size, and reports horizontal overflow.
+* Fixed a mobile overflow issue on the capture form where the native question picker widened to the longest prompt. The picker now uses constrained layout classes and shortened option labels while the selected prompt remains shown in full above the field.
+
+Not changed:
+
+* No product behavior changed.
+* No routes, controllers, models, data collection, AI behavior, or onboarding behavior changed.
+* No new child photo upload, parent-selected symbols, dashboard concepts, scoring, gamification, or clinical language was added.
+
+Stage 10E verification performed:
+
+* `PATH="$HOME/.rbenv/shims:$PATH" bin/rails tailwindcss:build` passed.
+* Screenshot set captured in `tmp/stage10e_screenshots`.
+* Stage 10E capture script passed after the capture-form picker fix, with no horizontal page overflow on the reviewed mobile screens. Development-only Bullet warning markup and `sr-only` text were ignored where they appeared in raw element-level overflow reporting but did not widen the document.
+* Manual review confirmed the app feels warm, crafted, mobile-first, and emotionally aligned across the reviewed ritual, archive, auth, multi-child, no-photo fallback, and voice surfaces.
+
+---
+
 ## Verification Plan For Future Implementation
 
 Automated checks:
