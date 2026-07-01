@@ -388,6 +388,93 @@
     border: 1px dashed rgb(111 143 114 / 0.36);
   }
 
+  [data-theme="storybook_journal"] .entry-hero {
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 20% 10%, rgb(232 199 102 / 0.22), transparent 18rem),
+      radial-gradient(circle at 85% 18%, rgb(159 200 190 / 0.18), transparent 16rem),
+      linear-gradient(180deg, rgb(255 252 245 / 0.82), rgb(247 240 227 / 0.92));
+  }
+
+  [data-theme="storybook_journal"] .entry-hero::before {
+    content: "";
+    position: absolute;
+    inset: 1rem;
+    border: 1px solid rgb(228 213 191 / 0.52);
+    border-radius: 1.5rem;
+    pointer-events: none;
+  }
+
+  [data-theme="storybook_journal"] .entry-hero > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  [data-theme="storybook_journal"] .entry-preview {
+    background:
+      linear-gradient(180deg, rgb(255 252 245 / 0.96), rgb(255 249 237 / 0.98)),
+      var(--color-base-100);
+    border: 1px solid rgb(228 213 191 / 0.92);
+    box-shadow: 0 22px 60px rgb(48 43 38 / 0.1);
+  }
+
+  [data-theme="storybook_journal"] .shell-nav {
+    position: relative;
+    z-index: 50;
+    min-height: 4.25rem;
+    backdrop-filter: blur(14px);
+    background:
+      linear-gradient(180deg, rgb(255 249 237 / 0.94), rgb(255 249 237 / 0.86));
+  }
+
+  [data-theme="storybook_journal"] .shell-breadcrumb {
+    color: color-mix(in srgb, var(--color-neutral), #302b26 10%);
+  }
+
+  [data-theme="storybook_journal"] .shell-breadcrumb a {
+    color: color-mix(in srgb, var(--color-neutral), #302b26 4%);
+    text-decoration: none;
+  }
+
+  [data-theme="storybook_journal"] .shell-breadcrumb a:hover {
+    color: color-mix(in srgb, var(--color-primary), #302b26 20%);
+  }
+
+  [data-theme="storybook_journal"] .account-avatar {
+    background:
+      radial-gradient(circle at 35% 25%, rgb(255 249 237 / 0.34), transparent 36%),
+      var(--color-primary);
+    box-shadow: 0 8px 18px rgb(111 143 114 / 0.22);
+  }
+
+  [data-theme="storybook_journal"] .account-menu {
+    background:
+      linear-gradient(180deg, #fffcf5, #fff9ed);
+    border: 1px solid rgb(228 213 191 / 0.96);
+    box-shadow: 0 18px 42px rgb(48 43 38 / 0.12);
+  }
+
+  [data-theme="storybook_journal"] .flash-stack {
+    pointer-events: none;
+  }
+
+  [data-theme="storybook_journal"] .flash-message {
+    pointer-events: auto;
+    border: 1px solid rgb(228 213 191 / 0.84);
+    background:
+      linear-gradient(180deg, rgb(255 252 245 / 0.97), rgb(255 249 237 / 0.98));
+    box-shadow: 0 16px 38px rgb(48 43 38 / 0.1);
+  }
+
+  [data-theme="storybook_journal"] .error-page-card {
+    background:
+      radial-gradient(circle at top right, rgb(232 199 102 / 0.16), transparent 12rem),
+      linear-gradient(180deg, rgb(255 252 245 / 0.94), rgb(255 249 237 / 0.98));
+    border: 1px solid rgb(228 213 191 / 0.9);
+    box-shadow: 0 18px 48px rgb(48 43 38 / 0.08);
+  }
+
   [data-theme="storybook_journal"] .card,
   [data-theme="storybook_journal"] .rounded-lg.bg-base-100,
   [data-theme="storybook_journal"] article.bg-base-100,

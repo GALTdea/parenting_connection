@@ -20,7 +20,7 @@
       <input id="admin-drawer-toggle" type="checkbox" class="drawer-toggle" />
 
       <div class="drawer-content flex flex-col">
-        <nav class="navbar storybook-shell border-b px-4 lg:px-6">
+        <nav class="navbar storybook-shell shell-nav border-b px-4 lg:px-6">
           <div class="flex-none lg:hidden">
             <label for="admin-drawer-toggle" class="btn btn-square btn-ghost" aria-label="Open navigation">
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
@@ -32,7 +32,7 @@
           </div>
 
           <div class="flex-1 px-2">
-            <span class="text-sm font-medium text-base-content/60">
+            <span class="shell-breadcrumb text-sm font-medium">
               <%= content_for(:breadcrumb) || "Admin" %>
             </span>
           </div>
@@ -43,7 +43,9 @@
         </nav>
 
         <main class="flex-1 p-4 lg:p-6">
-          <%= render "shared/flash" %>
+          <div class="mx-auto w-full max-w-5xl">
+            <%= render "shared/flash" %>
+          </div>
           <%= yield %>
         </main>
       </div>

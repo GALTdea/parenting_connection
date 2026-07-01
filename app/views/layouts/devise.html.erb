@@ -14,10 +14,9 @@
     <%= stylesheet_link_tag "tailwind", "data-turbo-track": "reload" %>
     <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
   </head>
-  <body class="storybook-page min-h-screen bg-base-200 flex items-center justify-center p-4">
+  <body class="storybook-page flex min-h-screen items-center justify-center bg-base-200 p-4">
     <div class="w-full max-w-md">
-      <!-- Logo / App name -->
-      <div class="text-center mb-8">
+      <div class="mb-8 text-center">
         <%= link_to root_path, class: "storybook-brand text-2xl" do %>
           Parenting Connection
         <% end %>
@@ -28,9 +27,8 @@
 
       <%= render "shared/flash" %>
 
-      <!-- Auth card -->
-      <div class="storybook-surface card">
-        <div class="card-body">
+      <div class="entry-preview rounded-lg">
+        <div class="p-6 sm:p-7">
           <%= yield %>
         </div>
       </div>

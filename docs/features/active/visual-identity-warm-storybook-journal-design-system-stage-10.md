@@ -2,7 +2,7 @@
 
 Status
 
-Stage 10A, Stage 10B, and Stage 10C implemented. Stage 10D-10E remain pending and should not be implemented until reviewed and approved.
+Stage 10A, Stage 10B, Stage 10C, and Stage 10D implemented. Stage 10E remains pending and should not be implemented until reviewed and approved.
 
 ---
 
@@ -843,6 +843,44 @@ Manual visual QA notes:
 * Desktop review covered populated archive and memory detail variants.
 * Manual review confirmed the archive now reads as a keepsake timeline and the detail page reads as a preserved page.
 * Known visual follow-up for Stage 10D: landing, auth, navigation, account menu, flash messages, and remaining shared shell polish are still pending.
+
+---
+
+## Stage 10D Implementation Notes
+
+Implemented scope:
+
+* Added shared entry and shell classes in `app/assets/tailwind/application.css` for landing hero treatment, product preview, shell navigation, breadcrumbs, account avatar/menu, flash messages, and error-page cards.
+* Updated the landing page so the first impression centers the product name and shows a lightweight product-state preview instead of a generic split marketing card.
+* Updated dashboard and admin shell navigation with warmer shell styling, improved breadcrumb treatment, and corrected stacking so dropdown menus sit above page content.
+* Updated the account menu and compact account treatment to feel more intentional and less like a default dropdown.
+* Updated flash messages with a warmer shared surface while preserving existing notice/alert behavior.
+* Updated Devise layout framing so auth pages use the same entry-preview surface without changing individual auth behavior.
+* Updated ERB error pages and the static `public/404.html`, `public/422.html`, and `public/500.html` files so direct static error pages no longer show the default Rails error design.
+* Fixed `ErrorsController#show` so valid error codes assign `status_code` before rendering.
+* Lightly updated the shared page header used by setup/admin-adjacent surfaces.
+
+Not changed:
+
+* No auth behavior changed.
+* No routes changed.
+* No onboarding, capture, archive, or memory behavior changed.
+* No deeper spaces, users, subscription, or settings redesign was performed.
+* No AI, dashboard, scoring, streak, badge, gamification, or clinical concepts were added.
+
+Stage 10D verification performed:
+
+* `PATH="$HOME/.rbenv/shims:$PATH" bin/rails tailwindcss:build` passed.
+* Focused Devise request specs passed: `spec/requests/devise/sessions_spec.rb`, `spec/requests/devise/passwords_spec.rb`, `spec/requests/devise/registrations_spec.rb`, and `spec/requests/devise/protected_routes_spec.rb`.
+* Public/shell request specs passed: `spec/requests/public_experience_spec.rb` and `spec/requests/child_profiles_spec.rb`.
+* `PATH="$HOME/.rbenv/shims:$PATH" RUBOCOP_CACHE_ROOT=tmp/rubocop_cache bundle exec rubocop app/helpers/application_helper.rb app/controllers/errors_controller.rb` passed.
+
+Manual visual QA notes:
+
+* Screenshot set captured in `tmp/stage10d_screenshots`.
+* Mobile and desktop review covered landing, login, flash message state, account menu, and static error page.
+* Manual review confirmed the app wrapper now feels closer to the same Warm Storybook Journal system as the ritual and keepsake screens.
+* Known visual follow-up for Stage 10E: full mobile QA across signup, login, create child, first question setup, child home, capture/save, archive/detail, multi-child switching, no-photo fallback, and voice surfaces remains pending.
 
 ---
 

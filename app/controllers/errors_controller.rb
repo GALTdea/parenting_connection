@@ -3,6 +3,7 @@ class ErrorsController < ActionController::Base
   layout "plain"
 
   def show
+    status_code = code
     status_code = "500" unless VALID_CODES.include?(code)
     flash.alert = "Status #{status_code}"
     render status_code.to_s, status: status_code

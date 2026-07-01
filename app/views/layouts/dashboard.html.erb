@@ -17,9 +17,9 @@
   </head>
   <body class="storybook-page min-h-screen bg-base-200">
     <div class="flex min-h-screen flex-col">
-      <nav class="navbar storybook-shell border-b px-4 lg:px-6">
+      <nav class="navbar storybook-shell shell-nav border-b px-4 lg:px-6">
         <div class="flex-1 px-2">
-          <span class="text-sm font-medium text-base-content/60">
+          <span class="shell-breadcrumb text-sm font-medium">
             <%= content_for(:breadcrumb) || "" %>
           </span>
         </div>
@@ -30,7 +30,9 @@
       </nav>
 
       <main class="flex-1 p-4 lg:p-6">
-        <%= render "shared/flash" %>
+        <div class="mx-auto w-full max-w-3xl">
+          <%= render "shared/flash" %>
+        </div>
         <%= yield %>
       </main>
     </div>

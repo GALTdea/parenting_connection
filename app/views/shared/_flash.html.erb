@@ -1,5 +1,5 @@
 <% if notice.present? %>
-  <div class="alert alert-success mb-4" role="alert">
+  <div class="flash-message alert alert-success mb-4" role="alert">
     <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 shrink-0"
          fill="none" viewBox="0 0 24 24" stroke="currentColor">
       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -10,7 +10,7 @@
 <% end %>
 
 <% if alert.present? %>
-  <div class="alert alert-error mb-4" role="alert">
+  <div class="flash-message alert alert-error mb-4" role="alert">
     <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 shrink-0"
          fill="none" viewBox="0 0 24 24" stroke="currentColor">
       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -19,4 +19,3 @@
     <span><%= alert %></span>
   </div>
 <% end %>
-

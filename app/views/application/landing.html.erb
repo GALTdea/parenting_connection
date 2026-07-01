@@ -3,10 +3,10 @@
   description: "Parenting Connection helps parents preserve meaningful conversations with their children in a calm private memory archive."
 ) %>
 
-<div class="flex min-h-screen flex-col bg-base-100">
-  <header class="border-b border-base-200 bg-base-100">
-    <div class="mx-auto flex w-full max-w-5xl items-center justify-between px-4 py-4">
-      <%= link_to root_path, class: "text-lg font-semibold text-primary" do %>
+<div class="flex min-h-screen flex-col">
+  <header class="storybook-shell shell-nav border-b">
+    <div class="mx-auto flex w-full max-w-6xl items-center justify-between px-4 py-4">
+      <%= link_to root_path, class: "storybook-brand text-lg" do %>
         Parenting Connection
       <% end %>
 
@@ -24,20 +24,21 @@
   </header>
 
   <main class="flex-1">
-    <section class="mx-auto grid w-full max-w-5xl gap-10 px-4 py-14 md:grid-cols-[1.05fr_0.95fr] md:items-center md:py-20">
-      <div class="space-y-7">
-        <div class="space-y-4">
-          <p class="text-sm font-medium text-primary">Private by default</p>
-          <h1 class="text-4xl font-bold tracking-normal text-base-content sm:text-5xl">
-            Preserve the conversations that reveal who your child is becoming.
+    <section class="entry-hero px-4 py-14 sm:py-18">
+      <div class="mx-auto flex w-full max-w-5xl flex-col items-center gap-10 text-center">
+        <div class="max-w-3xl space-y-5">
+          <p class="ritual-kicker">Private by default</p>
+          <h1 class="text-5xl font-bold leading-tight tracking-normal text-base-content sm:text-6xl">
+            Parenting Connection
           </h1>
-          <p class="max-w-2xl text-lg leading-8 text-base-content/70">
+          <p class="mx-auto max-w-2xl text-xl leading-8 text-base-content/70">
+            Preserve the conversations that reveal who your child is becoming.
             A calm daily ritual for asking one thoughtful question, saving the words
             and voice moments you want to remember, and returning to them over time.
           </p>
         </div>
 
-        <div class="flex flex-col gap-3 sm:flex-row">
+        <div class="flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row">
           <%= link_to "Start a private archive",
                 new_user_registration_path,
                 data: { turbo: false },
@@ -47,33 +48,43 @@
                 data: { turbo: false },
                 class: "btn btn-outline w-full sm:w-auto" %>
         </div>
-      </div>
 
-      <section class="rounded-lg border border-base-200 bg-base-100 p-6 shadow-sm">
-        <div class="space-y-6">
-          <div>
-            <p class="text-sm font-medium text-primary">One small loop</p>
-            <h2 class="mt-2 text-2xl font-semibold text-base-content">
-              Conversation becomes memory.
-            </h2>
+        <section class="entry-preview w-full max-w-3xl rounded-lg p-5 text-left sm:p-6">
+          <div class="space-y-5">
+            <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <p class="ritual-kicker">One small loop</p>
+                <h2 class="mt-2 text-2xl font-semibold text-base-content">
+                  Conversation becomes memory.
+                </h2>
+              </div>
+              <span class="memory-date">Private family archive</span>
+            </div>
+
+            <div class="ritual-question-card rounded-lg py-5 pl-8 pr-5">
+              <p class="ritual-kicker">Today's question</p>
+              <p class="mt-2 text-xl font-semibold leading-snug text-base-content">
+                What made you smile today?
+              </p>
+            </div>
+
+            <div class="grid gap-3 text-base-content/75 sm:grid-cols-3">
+              <div class="rounded-lg border border-base-300 bg-base-100/70 p-4">
+                <p class="memory-date">Ask</p>
+                <p class="mt-1 font-medium leading-relaxed">One gentle question together.</p>
+              </div>
+              <div class="rounded-lg border border-base-300 bg-base-100/70 p-4">
+                <p class="memory-date">Save</p>
+                <p class="mt-1 font-medium leading-relaxed">Words, voice, or both.</p>
+              </div>
+              <div class="rounded-lg border border-base-300 bg-base-100/70 p-4">
+                <p class="memory-date">Return</p>
+                <p class="mt-1 font-medium leading-relaxed">A keepsake archive over time.</p>
+              </div>
+            </div>
           </div>
-
-          <ol class="space-y-4 text-base-content/75">
-            <li class="flex gap-3">
-              <span class="mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary/10 text-sm font-semibold text-primary">1</span>
-              <span>Choose a child and answer one gentle question together.</span>
-            </li>
-            <li class="flex gap-3">
-              <span class="mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary/10 text-sm font-semibold text-primary">2</span>
-              <span>Save a written note, a voice memory, or both.</span>
-            </li>
-            <li class="flex gap-3">
-              <span class="mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary/10 text-sm font-semibold text-primary">3</span>
-              <span>Return to a private archive that grows one conversation at a time.</span>
-            </li>
-          </ol>
-        </div>
-      </section>
+        </section>
+      </div>
     </section>
   </main>
 </div>
