@@ -1,0 +1,43 @@
+<% content_for :breadcrumb do %>
+  <%= link_to "Children", child_profiles_path, class: "link link-hover" %>
+  <span class="mx-2">/</span>
+  <%= link_to @child_profile.name, child_profile_path(@child_profile), class: "link link-hover" %>
+  <span class="mx-2">/</span>
+  Choose another question
+<% end %>
+
+<div class="ritual-stack mx-auto flex w-full max-w-3xl flex-col gap-6">
+  <section class="ritual-hero rounded-lg p-6 sm:p-8">
+    <div class="space-y-6">
+      <div class="space-y-2">
+        <p class="ritual-kicker">Today's conversation</p>
+        <h1 class="text-3xl font-bold leading-tight tracking-normal text-base-content sm:text-4xl">Choose another question</h1>
+        <p class="max-w-xl text-base leading-relaxed text-base-content/70">
+          Pick one that feels easier to start with today.
+        </p>
+      </div>
+
+      <% if @alternative_questions.any? %>
+        <div class="space-y-3">
+          <% @alternative_questions.each do |question| %>
+            <%= button_to child_profile_daily_question_alternative_path(@child_profile),
+                  method: :patch,
+                  params: { daily_question_id: question.id },
+                  class: "w-full rounded-lg border border-base-300 bg-base-100 p-5 text-left shadow-sm transition hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" do %>
+              <span class="block text-lg font-semibold leading-relaxed text-base-content"><%= question.prompt %></span>
+            <% end %>
+          <% end %>
+        </div>
+      <% else %>
+        <div class="rounded-lg border border-dashed border-base-300 p-5">
+          <h2 class="text-xl font-semibold text-base-content">No other questions are ready yet</h2>
+          <p class="mt-2 text-base-content/70">
+            Today's question is still here when you are ready.
+          </p>
+        </div>
+      <% end %>
+
+      <%= link_to "Back to today's question", child_profile_path(@child_profile), class: "btn btn-ghost w-full sm:w-auto" %>
+    </div>
+  </section>
+</div>

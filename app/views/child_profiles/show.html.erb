@@ -24,6 +24,9 @@
           <h2 class="mt-3 text-2xl font-semibold leading-snug text-base-content sm:text-3xl">
             <%= @todays_question_selection.presented_prompt.presence || @todays_question.prompt %>
           </h2>
+          <%= link_to "Try another question",
+                child_profile_daily_question_alternative_path(@child_profile),
+                class: "link link-hover mt-4 inline-block text-sm font-semibold text-primary" %>
         </div>
 
         <div class="flex flex-col gap-3 sm:flex-row">

@@ -8,7 +8,7 @@ Rails.application.routes.draw do
   }, as: nil
 
   resources :child_profiles, path: "children" do
-    resource :first_question_preference, only: %i[new create]
+    resource :daily_question_alternative, only: %i[show update], path: "daily-question-alternative"
     resources :memory_responses, only: %i[index show new create] do
       member do
         get :voice_recording

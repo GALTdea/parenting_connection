@@ -91,7 +91,7 @@ RSpec.describe "/children", type: :request do
         }
       end.to change(user.child_profiles, :count).by(1)
 
-      expect(response).to redirect_to(new_child_profile_first_question_preference_url(ChildProfile.last))
+      expect(response).to redirect_to(child_profile_url(ChildProfile.last))
       expect(flash[:notice]).to eq("Avery's memory archive is ready.")
       expect(ChildProfile.last.user).to eq(user)
       expect(ChildProfile.last.age_years).to eq(7)
@@ -107,7 +107,7 @@ RSpec.describe "/children", type: :request do
         }
       end.to change(user.child_profiles, :count).by(1)
 
-      expect(response).to redirect_to(new_child_profile_first_question_preference_url(ChildProfile.last))
+      expect(response).to redirect_to(child_profile_url(ChildProfile.last))
       expect(ChildProfile.last.age_years).to be_nil
     end
 
@@ -142,8 +142,10 @@ RSpec.describe "/children", type: :request do
       expect(response.body).to include("Today's conversation")
       expect(response.body).to include("Today's question")
       expect(response.body).to include("Answer today&#39;s question")
+      expect(response.body).to include("Try another question")
       selection = child_profile.daily_question_selections.find_by!(selected_on: Date.current)
       expect(response.body).to include(new_child_profile_memory_response_path(child_profile, daily_question_selection_id: selection.id))
+      expect(response.body).to include(child_profile_daily_question_alternative_path(child_profile))
       expect(response.body).to include("What made you smile today?")
       expect(response.body).to include("We read the same book twice.")
     end
