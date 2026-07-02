@@ -51,7 +51,7 @@ class MemoryResponse < ApplicationRecord
   def response_text_or_voice_recording_present
     return if response_text.present? || voice_recording.attached?
 
-    errors.add(:base, "Add a written response or a voice recording")
+    errors.add(:base, "Record a voice memory before saving")
   end
 
   def daily_question_must_be_active

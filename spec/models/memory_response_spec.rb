@@ -51,7 +51,7 @@ RSpec.describe MemoryResponse, type: :model do
       memory_response = build(:memory_response, response_text: nil)
 
       expect(memory_response).not_to be_valid
-      expect(memory_response.errors[:base]).to include("Add a written response or a voice recording")
+      expect(memory_response.errors[:base]).to include("Record a voice memory before saving")
     end
 
     it 'allows audio-only memories' do

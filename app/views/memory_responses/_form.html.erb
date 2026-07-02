@@ -28,26 +28,7 @@
     </section>
   <% end %>
 
-  <div class="form-control w-full overflow-hidden [contain:inline-size]">
-    <%= form.label :daily_question_id,
-          selected_daily_question.present? ? "Use a different question" : "Question",
-          class: "label font-medium" %>
-    <%= form.collection_select :daily_question_id,
-          daily_questions,
-          :id,
-          ->(daily_question) { truncate(daily_question.prompt, length: 40, separator: " ") },
-          { prompt: selected_daily_question.present? ? nil : "Choose a question" },
-          class: "select select-bordered min-w-0 w-full max-w-full" %>
-  </div>
-
-  <div class="form-control w-full">
-    <%= form.label :response_text, "What did your child say?", class: "label font-medium" %>
-    <%= form.text_area :response_text,
-          rows: 8,
-          class: "textarea textarea-bordered min-h-40 w-full",
-          placeholder: "Notes you want to remember",
-          autofocus: true %>
-  </div>
+  <%= form.hidden_field :daily_question_id %>
 
   <section class="voice-memory-panel rounded-lg p-5 sm:p-6" data-controller="voice-recorder">
     <div class="space-y-5">

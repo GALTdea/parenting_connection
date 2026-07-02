@@ -31,7 +31,7 @@ class MemoryResponsesController < ApplicationController
 
   def new
     @selected_daily_question_selection = selected_daily_question_selection_from_param
-    @selected_daily_question = @selected_daily_question_selection&.daily_question || selected_daily_question_from_param
+    @selected_daily_question = @selected_daily_question_selection&.daily_question || selected_daily_question_from_param || active_daily_questions.ordered.first
     @selected_presented_prompt = presented_prompt_for(@selected_daily_question_selection, @selected_daily_question)
     @daily_questions = daily_questions_for_form(@selected_daily_question)
     @memory_response = @child_profile.memory_responses.build(
@@ -80,7 +80,8 @@ class MemoryResponsesController < ApplicationController
 
   def selected_daily_question_selection_from_param
     selected_daily_question_selection_by_id ||
-      selected_daily_question_selection_for_date(Date.current, params[:daily_question_id])
+      selected_daily_question_selection_for_date(Date.current, params[:daily_question_id]) ||
+      todays_daily_question_selection
   end
 
   def selected_daily_question_selection_for_response
@@ -104,6 +105,10 @@ class MemoryResponsesController < ApplicationController
 
     @child_profile.daily_question_selections
       .find_by(selected_on: date, daily_question_id: daily_question_id)
+  end
+
+  def todays_daily_question_selection
+    @child_profile.daily_question_selections.find_by(selected_on: Date.current)
   end
 
   def presented_prompt_for(selection, daily_question)
