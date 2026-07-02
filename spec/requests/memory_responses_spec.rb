@@ -226,8 +226,10 @@ RSpec.describe "/child_profiles/:child_profile_id/memory_responses", type: :requ
 
       expect(response).to be_successful
       expect(response.body).to include("Capture a response for #{child_profile.name}")
+      expect(response.body).to include(Date.current.to_fs(:long))
       expect(response.body).to include("What made you smile today?")
       expect(response.body).to include("Record a voice memory")
+      expect(response.body).not_to include(%(name="memory_response[answered_on]"))
       expect(response.body).not_to include("Audio file")
       expect(response.body).to include(%(type="file"))
       expect(response.body).to include(%(data-voice-recorder-target="fileInput"))
@@ -340,6 +342,7 @@ RSpec.describe "/child_profiles/:child_profile_id/memory_responses", type: :requ
       expect(response).to redirect_to(child_profile_url(child_profile))
       expect(flash[:notice]).to eq("Saved to #{child_profile.name}'s memory archive. Come back tomorrow for another question.")
       expect(child_profile.memory_responses.last.response_text).to eq("We made pancakes and I flipped one.")
+      expect(child_profile.memory_responses.last.answered_on).to eq(Date.current)
       expect(child_profile.memory_responses.last.prompt_snapshot).to eq("What made you smile today?")
     end
 

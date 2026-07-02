@@ -42,7 +42,9 @@ class MemoryResponsesController < ApplicationController
   end
 
   def create
-    @memory_response = @child_profile.memory_responses.build(memory_response_params)
+    @memory_response = @child_profile.memory_responses.build(
+      memory_response_params.merge(answered_on: Date.current)
+    )
     snapshot_prompt_from_selected_question
     authorize @memory_response
 
@@ -135,6 +137,6 @@ class MemoryResponsesController < ApplicationController
   end
 
   def memory_response_params
-    params.expect(memory_response: [ :daily_question_id, :response_text, :answered_on, :voice_recording, :voice_recording_duration_seconds ])
+    params.expect(memory_response: [ :daily_question_id, :response_text, :voice_recording, :voice_recording_duration_seconds ])
   end
 end

@@ -7,9 +7,14 @@
 <% end %>
 
 <div class="ritual-stack mx-auto flex w-full max-w-3xl flex-col gap-6">
-  <div class="space-y-2">
-    <p class="ritual-kicker">Daily question</p>
-    <h1 class="text-3xl font-bold leading-tight tracking-normal text-base-content sm:text-4xl">Capture a response for <%= @child_profile.name %></h1>
+  <div class="entry-hero rounded-lg px-6 py-6 sm:px-8 sm:py-7">
+    <div class="space-y-4">
+      <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+        <p class="ritual-kicker">Daily question</p>
+        <p class="memory-date text-sm"><%= @memory_response.answered_on.to_fs(:long) %></p>
+      </div>
+      <h1 class="text-3xl font-bold leading-tight tracking-normal text-base-content sm:text-4xl">Capture a response for <%= @child_profile.name %></h1>
+    </div>
   </div>
 
   <% if @daily_questions.any? %>
