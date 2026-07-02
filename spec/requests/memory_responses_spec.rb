@@ -228,7 +228,9 @@ RSpec.describe "/child_profiles/:child_profile_id/memory_responses", type: :requ
       expect(response.body).to include("Capture a response for #{child_profile.name}")
       expect(response.body).to include("What made you smile today?")
       expect(response.body).to include("Record a voice memory")
-      expect(response.body).to include("Audio file")
+      expect(response.body).not_to include("Audio file")
+      expect(response.body).to include(%(type="file"))
+      expect(response.body).to include(%(data-voice-recorder-target="fileInput"))
     end
 
     it "preselects and features the provided active daily question" do

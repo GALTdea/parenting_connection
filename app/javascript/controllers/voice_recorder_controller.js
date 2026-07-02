@@ -25,7 +25,7 @@ export default class extends Controller {
     this.updateControls(false)
 
     if (!this.canRecord()) {
-      this.setStatus("Recording is not available in this browser. You can upload an audio file instead.")
+      this.setStatus("Recording is not available in this browser.")
       this.startButtonTarget.disabled = true
     }
   }
@@ -51,7 +51,7 @@ export default class extends Controller {
       this.updateControls(true)
       this.setStatus("Recording. Stop when the moment is captured.")
     } catch (_error) {
-      this.setStatus("Microphone permission is needed before recording. You can still upload an audio file.")
+      this.setStatus("Microphone permission is needed before recording.")
       this.updateControls(false)
     }
   }

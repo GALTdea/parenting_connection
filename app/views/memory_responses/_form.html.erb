@@ -91,19 +91,19 @@
         Remove recording
       </button>
 
-      <div class="form-control w-full">
-        <%= form.label :voice_recording, "Audio file", class: "label font-medium" %>
-        <%= form.file_field :voice_recording,
-              accept: MemoryResponse::ALLOWED_VOICE_RECORDING_CONTENT_TYPES.join(","),
-              class: "file-input file-input-bordered w-full",
-              data: {
-                voice_recorder_target: "fileInput",
-                action: "change->voice-recorder#fileSelected"
-              } %>
-        <p class="mt-2 text-xs text-base-content/60">
-          Recordings can be up to 15 minutes and 100 MB.
-        </p>
-      </div>
+      <%= form.file_field :voice_recording,
+            accept: MemoryResponse::ALLOWED_VOICE_RECORDING_CONTENT_TYPES.join(","),
+            class: "hidden",
+            tabindex: "-1",
+            data: {
+              voice_recorder_target: "fileInput",
+              action: "change->voice-recorder#fileSelected"
+            },
+            aria: { hidden: true } %>
+
+      <p class="text-xs text-base-content/60">
+        Recordings can be up to 15 minutes and 100 MB.
+      </p>
 
       <%= form.hidden_field :voice_recording_duration_seconds,
             data: { voice_recorder_target: "durationInput" } %>
