@@ -107,8 +107,10 @@
           <dd class="mt-1 text-lg font-semibold text-base-content"><%= @child_profile.name %></dd>
         </div>
         <div>
-          <dt class="text-sm font-medium text-base-content/60">Birthday</dt>
-          <dd class="mt-1 text-lg font-semibold text-base-content"><%= @child_profile.birthday.to_fs(:long) %></dd>
+          <dt class="text-sm font-medium text-base-content/60">Age</dt>
+          <dd class="mt-1 text-lg font-semibold text-base-content">
+            <%= @child_profile.age_on(Date.current).presence || "Not added" %>
+          </dd>
         </div>
       </dl>
 
@@ -117,7 +119,7 @@
         <%= button_to "Remove profile",
               @child_profile,
               method: :delete,
-              form: { data: { turbo_confirm: "Remove this child profile?" } },
+              form: { data: { turbo_confirm: "Remove this child?" } },
               class: "btn btn-ghost w-full sm:w-auto" %>
       </div>
     </div>

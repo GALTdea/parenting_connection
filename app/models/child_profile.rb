@@ -7,11 +7,17 @@ class ChildProfile < ApplicationRecord
   has_one :first_question_preference, dependent: :destroy
 
   validates :name, presence: true
-  validates :birthday, presence: true
+  validates :age_years,
+    numericality: {
+      only_integer: true,
+      greater_than_or_equal_to: 0,
+      less_than_or_equal_to: 18
+    },
+    allow_nil: true
   validate :birthday_cannot_be_in_the_future
 
   def age_on(date)
-    return if birthday.blank?
+    return age_years if birthday.blank?
 
     age = date.year - birthday.year
     birthday_this_year = Date.new(date.year, birthday.month, birthday.day)

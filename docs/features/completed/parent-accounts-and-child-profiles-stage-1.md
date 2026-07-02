@@ -87,7 +87,10 @@ Stage 1 should remain intentionally small.
 Required:
 
 * First name or nickname
-* Birthday
+
+Optional:
+
+* Age
 
 Avoid collecting information that does not provide immediate product value, including:
 
@@ -172,7 +175,8 @@ Acceptance Criteria
 * Newly registered parents are sent directly to child profile creation.
 * Parent can create, view, edit, and list child profiles.
 * Parent cannot access another parent’s child profiles.
-* Child profile forms validate required fields.
+* Child profile forms require only a name or nickname.
+* Child profile age is optional and limited to a reasonable child age when present.
 * Validation errors preserve entered data.
 * Child profile screens are usable on mobile-sized viewports.
 * No AI behavior is introduced.
@@ -212,8 +216,10 @@ Verify:
 Implementation Decisions
 
 * The existing User model was retained as the authenticated parent account.
-* After sign up, new parents are redirected to `/child_profiles/new` so the first-run flow immediately continues into creating a child profile.
+* After sign up, new parents are redirected to `/children/new` so the first-run flow immediately continues into adding a child.
+* Birthday is optional and no longer part of the first-run form; the form accepts an optional age instead to reduce friction and avoid collecting precise child data unnecessarily.
 * ChildProfile belongs directly to User for Stage 1.
+* User-facing child routes use `/children`; internal Rails model, controller, and helper names still use `ChildProfile` to avoid a broad rename.
 * The existing Space model remains untouched and unused for child profiles.
 * Numeric child profile IDs are sufficient for this private authenticated resource; FriendlyId was not adopted.
 * No Household abstraction was introduced.

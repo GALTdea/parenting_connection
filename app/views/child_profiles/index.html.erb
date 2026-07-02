@@ -24,9 +24,11 @@
               <%= storybook_child_symbol(child_profile) %>
               <div>
                 <h2 class="card-title text-xl"><%= child_profile.name %></h2>
-                <p class="text-sm text-base-content/70">
-                  Birthday: <%= child_profile.birthday.to_fs(:long) %>
-                </p>
+                <% if child_profile.age_on(Date.current).present? %>
+                  <p class="text-sm text-base-content/70">
+                    Age <%= child_profile.age_on(Date.current) %>
+                  </p>
+                <% end %>
               </div>
             </div>
 
@@ -41,9 +43,9 @@
   <% else %>
     <section class="rounded-lg border border-dashed border-base-300 bg-base-100 p-6 sm:p-8">
       <div class="max-w-xl space-y-4">
-        <h2 class="text-2xl font-semibold text-base-content">Add your first child profile</h2>
+        <h2 class="text-2xl font-semibold text-base-content">Add your first child</h2>
         <p class="text-base-content/70">
-          Start with just a name or nickname and birthday.
+          Start with just a name or nickname. Age is optional.
         </p>
         <%= link_to "Add child", new_child_profile_path, class: "btn btn-primary w-full sm:w-auto" %>
       </div>

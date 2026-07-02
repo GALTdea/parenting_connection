@@ -2,7 +2,12 @@ Rails.application.routes.draw do
   devise_for :users, controllers: { registrations: "users/registrations" }
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
-  resources :child_profiles do
+  get "/child_profiles", to: redirect("/children"), as: nil
+  get "/child_profiles/*legacy_path", to: redirect { |path_params, _request|
+    "/children/#{path_params[:legacy_path]}"
+  }, as: nil
+
+  resources :child_profiles, path: "children" do
     resource :first_question_preference, only: %i[new create]
     resources :memory_responses, only: %i[index show new create] do
       member do

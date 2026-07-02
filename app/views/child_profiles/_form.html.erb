@@ -21,12 +21,17 @@
   </div>
 
   <div class="form-control w-full">
-    <%= form.label :birthday, class: "label font-medium" %>
-    <%= form.date_field :birthday, class: "input input-bordered w-full" %>
+    <%= form.label :age_years, "Age, optional", class: "label font-medium" %>
+    <%= form.number_field :age_years,
+          min: 0,
+          max: 18,
+          step: 1,
+          inputmode: "numeric",
+          class: "input input-bordered w-full" %>
   </div>
 
   <div class="flex flex-col-reverse gap-3 pt-2 sm:flex-row sm:justify-end">
     <%= link_to "Cancel", child_profiles_path, class: "btn btn-ghost w-full sm:w-auto" %>
-    <%= form.submit "Save child profile", class: "btn btn-primary w-full sm:w-auto" %>
+    <%= form.submit "Save child", class: "btn btn-primary w-full sm:w-auto" %>
   </div>
 <% end %>

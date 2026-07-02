@@ -4,7 +4,7 @@ class ChildProfilesController < ApplicationController
   before_action :set_child_profile, only: %i[show edit update destroy]
 
   def index
-    @child_profiles = policy_scope(ChildProfile).order(:birthday, :name)
+    @child_profiles = policy_scope(ChildProfile).order(:name)
     authorize ChildProfile
   end
 
@@ -64,6 +64,6 @@ class ChildProfilesController < ApplicationController
   end
 
   def child_profile_params
-    params.expect(child_profile: [ :name, :birthday ])
+    params.expect(child_profile: [ :name, :age_years ])
   end
 end

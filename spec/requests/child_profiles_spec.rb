@@ -1,11 +1,20 @@
 require 'rails_helper'
 
-RSpec.describe "/child_profiles", type: :request do
+RSpec.describe "/children", type: :request do
   let(:user) { create(:user) }
 
   before { sign_in user }
 
-  describe "GET /child_profiles" do
+  describe "GET /children" do
+    it "uses children in the user-facing route" do
+      child_profile = create(:child_profile, user: user)
+
+      expect(child_profiles_path).to eq("/children")
+      expect(new_child_profile_path).to eq("/children/new")
+      expect(child_profile_path(child_profile)).to eq("/children/#{child_profile.id}")
+      expect(edit_child_profile_path(child_profile)).to eq("/children/#{child_profile.id}/edit")
+    end
+
     it "renders the signed-in user's child profiles" do
       create(:child_profile, user: user, name: "Avery")
       create(:child_profile, name: "Jordan")
@@ -39,7 +48,31 @@ RSpec.describe "/child_profiles", type: :request do
     end
   end
 
-  describe "GET /child_profiles/new" do
+  describe "GET /child_profiles legacy paths" do
+    it "redirects the old index path to children" do
+      get "/child_profiles"
+
+      expect(response).to redirect_to("/children")
+    end
+
+    it "redirects old detail paths to children" do
+      child_profile = create(:child_profile, user: user)
+
+      get "/child_profiles/#{child_profile.id}"
+
+      expect(response).to redirect_to("/children/#{child_profile.id}")
+    end
+
+    it "redirects old nested GET paths to children" do
+      child_profile = create(:child_profile, user: user)
+
+      get "/child_profiles/#{child_profile.id}/memory_responses/new"
+
+      expect(response).to redirect_to("/children/#{child_profile.id}/memory_responses/new")
+    end
+  end
+
+  describe "GET /children/new" do
     it "renders a successful response" do
       get new_child_profile_url
 
@@ -47,13 +80,13 @@ RSpec.describe "/child_profiles", type: :request do
     end
   end
 
-  describe "POST /child_profiles" do
+  describe "POST /children" do
     it "creates a child profile owned by the signed-in user" do
       expect do
         post child_profiles_url, params: {
           child_profile: {
             name: "Avery",
-            birthday: "2018-05-12"
+            age_years: "7"
           }
         }
       end.to change(user.child_profiles, :count).by(1)
@@ -61,6 +94,21 @@ RSpec.describe "/child_profiles", type: :request do
       expect(response).to redirect_to(new_child_profile_first_question_preference_url(ChildProfile.last))
       expect(flash[:notice]).to eq("Avery's memory archive is ready.")
       expect(ChildProfile.last.user).to eq(user)
+      expect(ChildProfile.last.age_years).to eq(7)
+    end
+
+    it "creates a child profile without age" do
+      expect do
+        post child_profiles_url, params: {
+          child_profile: {
+            name: "Avery",
+            age_years: ""
+          }
+        }
+      end.to change(user.child_profiles, :count).by(1)
+
+      expect(response).to redirect_to(new_child_profile_first_question_preference_url(ChildProfile.last))
+      expect(ChildProfile.last.age_years).to be_nil
     end
 
     it "renders validation errors without creating a child profile" do
@@ -68,7 +116,7 @@ RSpec.describe "/child_profiles", type: :request do
         post child_profiles_url, params: {
           child_profile: {
             name: "",
-            birthday: ""
+            age_years: ""
           }
         }
       end.not_to change(ChildProfile, :count)
@@ -78,7 +126,7 @@ RSpec.describe "/child_profiles", type: :request do
     end
   end
 
-  describe "GET /child_profiles/:id" do
+  describe "GET /children/:id" do
     it "renders a child profile owned by the signed-in user" do
       child_profile = create(:child_profile, user: user)
       daily_question = create(:daily_question, prompt: "What made you smile today?")
@@ -200,7 +248,7 @@ RSpec.describe "/child_profiles", type: :request do
     end
   end
 
-  describe "GET /child_profiles/:id/edit" do
+  describe "GET /children/:id/edit" do
     it "renders a successful response" do
       child_profile = create(:child_profile, user: user)
 
@@ -218,19 +266,20 @@ RSpec.describe "/child_profiles", type: :request do
     end
   end
 
-  describe "PATCH /child_profiles/:id" do
+  describe "PATCH /children/:id" do
     it "updates a child profile owned by the signed-in user" do
       child_profile = create(:child_profile, user: user, name: "Avery")
 
       patch child_profile_url(child_profile), params: {
         child_profile: {
           name: "Aves",
-          birthday: child_profile.birthday
+          age_years: "8"
         }
       }
 
       expect(response).to redirect_to(child_profile_url(child_profile))
       expect(child_profile.reload.name).to eq("Aves")
+      expect(child_profile.age_years).to eq(8)
     end
 
     it "does not update another user's child profile" do
@@ -239,7 +288,7 @@ RSpec.describe "/child_profiles", type: :request do
       patch child_profile_url(child_profile), params: {
         child_profile: {
           name: "Aves",
-          birthday: child_profile.birthday
+          age_years: "8"
         }
       }
 
@@ -248,7 +297,7 @@ RSpec.describe "/child_profiles", type: :request do
     end
   end
 
-  describe "DELETE /child_profiles/:id" do
+  describe "DELETE /children/:id" do
     it "removes a child profile owned by the signed-in user" do
       child_profile = create(:child_profile, user: user)
 
