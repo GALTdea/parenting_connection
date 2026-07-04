@@ -25,6 +25,18 @@ Reference these when building features.
 
 ---
 
+## Product planning docs
+
+Reference these when shaping MVP scope and release readiness.
+
+| File | Contents |
+|------|----------|
+| [product/mvp-product-goal.md](product/mvp-product-goal.md) | MVP promise, scope, primary loop, success definition, AI boundaries |
+| [product/product-principles.md](product/product-principles.md) | Product voice, privacy, AI boundaries, MVP decision filter |
+| [product/mobile-mvp-readiness.md](product/mobile-mvp-readiness.md) | Mobile MVP scope, readiness risks, release blockers, verification plan |
+
+---
+
 ## Optional modules
 
 Pre-researched patterns for common features.
@@ -49,4 +61,3 @@ Safe to ignore when building an app from this template.
 | [template/MAINTENANCE.md](template/MAINTENANCE.md) | Status checklist, phase history, planned improvements, version history |
 | [template/DECISIONS.md](template/DECISIONS.md) | Architecture and technology decision log |
 | [template/README.md](template/README.md) | Template folder guide |
-

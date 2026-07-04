@@ -1,14 +1,15 @@
 # Mobile Strategy
 
-The MVP should be built as a Rails + Hotwire web app with a clear path to Hotwire Native iOS and Android wrappers.
+The MVP includes a responsive Rails + Hotwire web app and iOS/Android wrappers.
 
 ## Direction
 
-- Build responsive Rails views first.
+- Build responsive Rails views as the shared product surface.
 - Use Turbo navigation and frames where they improve flow.
 - Use Stimulus for focused client-side interactions.
-- Keep screens compatible with eventual native navigation patterns.
-- Defer native wrapper implementation until the core MVP loop is proven.
+- Keep screens compatible with native navigation patterns.
+- Implement iOS and Android wrappers as part of the MVP mobile capability.
+- Treat wrapper-complete behavior as the point where mobile MVP testing becomes meaningful.
 
 ## Mobile Product Context
 
@@ -22,14 +23,30 @@ Parents may use the app in short, interrupted moments. The mobile experience sho
 
 ## Hotwire Native Compatibility
 
-To preserve the wrapper path:
+To support the wrapper path:
 
 - Avoid SPA-only routing assumptions.
 - Keep URLs meaningful.
 - Prefer server-rendered screens.
 - Avoid hover-only UI.
 - Keep forms simple and resilient.
-- Design navigation that can map to native tabs or stacks later.
+- Design navigation that can map to native tabs or stacks.
+
+## Wrapper Philosophy
+
+Keep wrappers as thin as practical. Product behavior belongs in the Rails application unless a platform capability requires native implementation.
+
+Native code should focus on:
+
+- App shell
+- Navigation container
+- Session and app lifecycle handling
+- Microphone permissions
+- Upload and file access constraints
+- Deep links when needed
+- Store packaging and signing
+
+Avoid duplicating core product workflows, daily question logic, memory archive behavior, copy, prompts, product rules, or AI behavior in native code.
 
 ## Voice Recording Considerations
 
@@ -43,7 +60,7 @@ Voice recordings are part of the MVP, but implementation needs a dedicated brief
 - Deletion
 - Offline or interrupted recording behavior
 
-Do not implement recording until those constraints are documented.
+Do not release recording in the wrappers until those constraints are documented and verified on target devices.
 
 ## Mobile Verification
 
