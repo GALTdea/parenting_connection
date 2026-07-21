@@ -46,7 +46,7 @@ gem "thruster", require: false
 gem "pundit", "~> 2.2"
 
 # Pagination
-gem "pagy", "~> 9.0"
+gem "pagy", "~> 43.6"
 
 # SEO meta tags
 gem "meta-tags", "~> 2.2"
